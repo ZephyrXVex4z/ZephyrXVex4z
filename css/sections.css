@@ -182,3 +182,13 @@
   .deck__ctrl .deck-open { flex-basis: 100%; }
 }
 .hero .btn--ghost { background: rgba(10, 14, 21, .82); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+
+/* 3D·03 Refraction lens inside the Zephyr Blows feature card */
+.lens { position: relative; margin-top: var(--sp-5); border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--border); background: #080b12; }
+.lens__canvas { display: block; width: 100%; aspect-ratio: 16 / 9; touch-action: pan-y; cursor: crosshair; outline: none; }
+.lens__canvas:focus-visible { box-shadow: inset 0 0 0 2px var(--ice); }
+.lens__cap { display: block; line-height: 1.6; padding: .6rem .85rem; font-size: .7rem; color: var(--faint); border-top: 1px solid var(--border); background: rgba(12, 16, 24, .8); }
+.lens__cap > span:first-child { color: var(--ice); margin-right: .5rem; }
+.lens__status { display: block; color: var(--muted); }
+.lens__status:empty { display: none; }
+.lens.is-nogl .lens__canvas { background: radial-gradient(circle at 50% 50%, rgba(var(--ice-rgb), .12), transparent 60%), #080b12; }

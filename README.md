@@ -24,7 +24,7 @@ css/
   fonts.css                Fuentes autoalojadas (Cabinet Grotesk, General Sans, JetBrains Mono)
   tokens.css               Variables: color, tipografía fluida, espaciado, movimiento
   base.css  layout.css     Reset, botones, navegación, footer
-  effects.css              Estilos de los 13 efectos
+  effects.css              Estilos de los efectos
   sections.css             Hero, Sobre mí, Proyectos, Tecnologías, Experimentos, Contacto
 js/
   main.js                  Punto de entrada
@@ -60,6 +60,7 @@ Cada módulo es un port de la implementación original de EFFECT LAB (`js/module
 | CD·08 | Flip Card | `effects/flip.js` | Tarjetas del recorrido (toque/Enter; no gira si arrastraste) |
 | TC·05 | Swipe entre tarjetas | `effects/swipe.js` | Vista «Deslizar» (pila infinita, botones y flechas) |
 | CU·06 | Hover por proximidad | `effects/proximity.js` | Tecnologías, repositorios y redes sociales |
+| 3D·03 | Refracción | `effects/refraction.js` | Tarjeta Zephyr Blows en «Experimentos»: lente WebGL con aberración cromática que sigue cursor/dedo o flechas |
 
 ## Responsive y táctil
 

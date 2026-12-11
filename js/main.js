@@ -4,6 +4,7 @@ import { initRipple } from './effects/ripple.js';
 import { initPress } from './effects/press.js';
 import { touchTilt } from './effects/touch-tilt.js';
 import { proximity } from './effects/proximity.js';
+import { refractionLens } from './effects/refraction.js';
 import { initNav } from './sections/nav.js';
 import { initHero } from './sections/hero.js';
 import { initProjects } from './sections/projects.js';
@@ -25,6 +26,7 @@ const FX = [
   ['CD·08', 'Flip Card', 'Vista Recorrido', '#proyectos'],
   ['TC·05', 'Swipe entre tarjetas', 'Vista Deslizar', '#proyectos'],
   ['CU·06', 'Hover por proximidad', 'Tecnologías, repos y redes', '#stack'],
+  ['3D·03', 'Refracción', 'Experimentos', '#experimentos'],
 ];
 
 function renderTech() {
@@ -47,6 +49,7 @@ function boot() {
   initRipple(); initPress(); initNav(); initHero();
   touchTilt($('.idcard-stage'), $('.idcard'), { max: 22, gyroBtn: $('.gyro-btn'), status: $('.gyro-status') });
   initProjects(); renderTech(); renderLab(); initContact();
+  try { refractionLens($('.lens__canvas'), { status: $('.lens__status') }); } catch (err) { console.error('[refraction]', err); $('.lens').classList.add('is-nogl'); }
   $$('.year').forEach((y) => (y.textContent = new Date().getFullYear()));
   // reveal-on-scroll (pure CSS transition, toggled once)
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });

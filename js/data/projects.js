@@ -43,4 +43,11 @@ export const PROJECTS = [
     details: ['Su sitio reúne álbumes, sencillos y EP compartidos por la comunidad, con enlaces a servicios externos.', 'También aloja la página de MuZicBit.'],
     tags: ['Música', 'Comunidad', 'Web'],
   },
+  {
+    id: 'zephyrblows', name: 'Zephyr Blows', url: 'https://zb.curris.site', domain: 'zb.curris.site',
+    category: 'Laboratorio de efectos web', glyph: 'ZB', hue: 84,
+    summary: 'Laboratorio interactivo de efectos web: animaciones, cursor, gestos táctiles, tarjetas, fondos, componentes UI, WebGL y Three.js.',
+    details: ['Su sitio reúne más de 80 demostraciones en 10 módulos, cada una con controles reales y botón de reinicio.', 'Es código abierto bajo licencia Apache 2.0 e incluye una Skill descargable para Claude u otras IA.'],
+    tags: ['WebGL', 'Animación', 'Código abierto'],
+  },
 ];
