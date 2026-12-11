@@ -1,0 +1,105 @@
+/* =========================================================
+   Effects ported from EFFECT LAB. Each block keeps the original
+   mechanics; only colours/sizes are adapted to ZEPHYR 2.0.
+   ========================================================= */
+
+/* ---- TC·01 Ripple ---- */
+.ripple { position: relative; overflow: hidden; isolation: isolate; }
+.ripple-wave { position: absolute; border-radius: 50%; pointer-events: none; z-index: -1; background: var(--rc, rgba(var(--ice-rgb), .28)); transform: scale(0); }
+.btn--primary .ripple-wave { z-index: 0; mix-blend-mode: soft-light; }
+
+/* ---- TC·02 Press feedback (squash + surface + inner shadow) ---- */
+.press { --press-scale: 0.95; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.press.is-down { transform: scale(var(--press-scale), calc(2 - var(--press-scale) - 0.06)); transition-duration: 90ms; transition-timing-function: ease-out; }
+.btn--primary.is-down { box-shadow: 0 2px 10px -4px rgba(var(--ice-rgb), .7), inset 0 2px 6px rgba(4, 18, 26, .35); filter: brightness(.96); }
+.btn--ghost.is-down, .round.is-down, .chip.is-down, .nav__link.is-down, .social.is-down, .repo.is-down, .fx-item.is-down, .sheet__link.is-down, .view-tab.is-down { box-shadow: inset 0 2px 8px rgba(0, 0, 0, .45); background-color: var(--surface-3); }
+
+/* ---- CU·05 Spotlight (mask reveals a hidden layer) ---- */
+.hero { --mx: 50%; --my: 40%; --spot-r: clamp(180px, 22vw, 340px); }
+.hero__spot { position: absolute; inset: 0; pointer-events: none; z-index: 1;
+  background:
+    radial-gradient(circle var(--spot-r) at var(--mx) var(--my), rgba(var(--ice-rgb), .16), rgba(var(--lilac-rgb), .06) 45%, transparent 75%),
+    linear-gradient(rgba(var(--ice-rgb), .14) 1px, transparent 1px) 0 0 / 52px 52px,
+    linear-gradient(90deg, rgba(var(--ice-rgb), .14) 1px, transparent 1px) 0 0 / 52px 52px;
+  -webkit-mask-image: radial-gradient(circle var(--spot-r) at var(--mx) var(--my), #000 0, rgba(0,0,0,.75) 35%, transparent 100%);
+          mask-image: radial-gradient(circle var(--spot-r) at var(--mx) var(--my), #000 0, rgba(0,0,0,.75) 35%, transparent 100%);
+}
+
+/* ---- CD·11 Dynamic lighting (cast shadows + facing gradient) ---- */
+.hero__lights { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.lit { position: absolute; left: var(--x); top: var(--y); width: clamp(64px, 6.5vw, 96px); aspect-ratio: 1; translate: -50% -50%; display: grid; place-items: center; border-radius: 20px;
+  background: linear-gradient(var(--la, 180deg), rgba(255, 255, 255, calc(.08 + var(--lit, 0) * .14)), rgba(255, 255, 255, .015) 70%), rgba(12, 16, 24, .72);
+  border: 1px solid rgba(214, 228, 255, calc(.08 + var(--lit, 0) * .2));
+  box-shadow: var(--shadow, 0 20px 30px rgba(0,0,0,.4)), inset 0 1px 0 rgba(255,255,255,.08);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  font: 500 clamp(1rem, .8rem + .8vw, 1.4rem) var(--font-mono); color: rgba(238, 242, 248, calc(.35 + var(--lit, 0) * .6));
+}
+.lit b { font-weight: 500; }
+.lit--a { rotate: -8deg; } .lit--b { rotate: 6deg; width: clamp(56px, 5.4vw, 80px); } .lit--c { rotate: -4deg; width: clamp(70px, 7vw, 104px); } .lit--d { rotate: 10deg; width: clamp(52px, 5vw, 74px); }
+.lightcard { --lx: 50%; --ly: 30%; position: relative; isolation: isolate; overflow: hidden; }
+.feature__light { position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(520px circle at var(--lx) var(--ly), rgba(var(--ice-rgb), .13), rgba(var(--lilac-rgb), .05) 40%, transparent 70%); }
+.lightcard::before { content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none; z-index: 0;
+  background: radial-gradient(320px circle at var(--lx) var(--ly), rgba(var(--ice-rgb), .6), transparent 70%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+.lit-c, .fx-item { box-shadow: var(--shadow, none); }
+
+/* ---- TC·08 Multitouch field ---- */
+.hero__field { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
+
+/* ---- CD·01 3D Tilt + CD·07 Depth ---- */
+.depth-card { --dz: 46px; transform-style: preserve-3d; will-change: transform; }
+.depth-l { transform-style: preserve-3d; }
+.depth-l--1 { transform: translateZ(calc(var(--dz) * .2)); }
+.depth-l--2 { transform: translateZ(calc(var(--dz) * .4)); }
+.depth-l--3 { transform: translateZ(calc(var(--dz) * .8)); }
+.depth-l--4 { transform: translateZ(var(--dz)); }
+.tilt-glare { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 5; opacity: var(--go, .25); transition: opacity .3s;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255,255,255,.22), transparent 55%); mix-blend-mode: soft-light; transform: translateZ(calc(var(--dz) * 1.05)); }
+
+/* ---- CD·08 Flip ---- */
+.flip-card { perspective: 1200px; cursor: pointer; -webkit-tap-highlight-color: transparent; border-radius: var(--r-lg); }
+.flip-inner { position: relative; height: 100%; transform-style: preserve-3d; transition: transform 800ms var(--ease-spring); }
+.flip-card[aria-pressed="true"] .flip-inner { transform: rotateY(180deg); }
+.flip-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: var(--r-lg); overflow: hidden; }
+.flip-back { transform: rotateY(180deg); }
+@media (prefers-reduced-motion: reduce) { .flip-inner { transition-duration: 1ms; } }
+
+/* ---- CD·09 Expandable (FLIP) ---- */
+.expand-backdrop { position: fixed; inset: 0; z-index: 80; background: rgba(3, 5, 9, .72); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.expand { position: fixed; z-index: 90; inset: max(4vh, 16px) 50% auto; translate: -50% 0; width: min(1040px, calc(100vw - 2 * var(--gutter))); max-height: calc(100dvh - max(8vh, 32px)); overflow: hidden; border-radius: var(--r-xl); background: var(--bg-2); border: 1px solid var(--border-strong); box-shadow: 0 40px 120px -30px rgba(0,0,0,.9); will-change: transform; }
+.expand__inner { display: grid; max-height: inherit; overflow: auto; overscroll-behavior: contain; }
+.expand[hidden], .expand-backdrop[hidden] { display: none; }
+html.has-modal { overflow: hidden; }
+.pcard.is-source { opacity: 0; transition: opacity .2s; }
+
+/* ---- TC·05 Swipe ---- */
+.swipe-stack { position: relative; touch-action: pan-y; }
+.swipe-card { position: absolute; inset: 0; touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; will-change: transform; }
+.swipe-card:active { cursor: grabbing; }
+.stamp { position: absolute; top: 18px; z-index: 3; padding: .35rem .75rem; border-radius: 10px; border: 2px solid currentColor; font-size: var(--text-xs); letter-spacing: .14em; text-transform: uppercase; opacity: 0; pointer-events: none; background: rgba(6, 8, 13, .7); }
+.stamp--r { left: 18px; color: var(--ice); rotate: -10deg; }
+.stamp--l { right: 18px; color: var(--lilac); rotate: 10deg; }
+
+/* ---- TC·06 Carousel ---- */
+.car-vp { overflow: hidden; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+.car-vp.is-dragging { cursor: grabbing; }
+.car-vp.is-dragging .flip-card { pointer-events: none; }
+.car-track { display: flex; gap: var(--sp-4); will-change: transform; }
+.car-slide { flex: none; transition: transform .45s var(--ease-out), opacity .45s; transform: scale(.92); opacity: .55; }
+.car-slide.is-current { transform: scale(1); opacity: 1; }
+.dot { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; }
+.dot::before { content: ''; width: 8px; height: 8px; border-radius: 999px; background: var(--faint); transition: width .35s var(--ease-out), background-color .2s; }
+.dot[aria-current="true"]::before { width: 22px; background: var(--ice); }
+
+/* ---- CU·06 Proximity ---- */
+.prox { --p: 0; transform: translateY(calc(var(--p) * -4px)) scale(calc(1 + var(--p) * .05));
+  border-color: color-mix(in oklab, var(--ice) calc(var(--p) * 70%), var(--border));
+  background-color: color-mix(in oklab, rgba(var(--ice-rgb), .14) calc(var(--p) * 100%), var(--surface));
+  box-shadow: 0 0 calc(var(--p) * 34px) calc(var(--p) * -6px) rgba(var(--ice-rgb), calc(var(--p) * .6)); }
+.social { --p: 0; }
+
+/* ---- reduced motion: keep interaction, drop ambient motion ---- */
+@media (prefers-reduced-motion: reduce) {
+  .pulse { animation: none; }
+  .car-slide { transition: none; }
+}

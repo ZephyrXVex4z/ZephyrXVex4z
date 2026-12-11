@@ -1,2436 +1,710 @@
-<!DOCTYPE html>
-<html lang="es" data-theme="dark">
+<!doctype html>
+<html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-
-  <!-- SEO Primario -->
-  <title>Zephyr — Desarrollador Independiente | IN SEARCH OF A NEARER FUTURE</title>
-  <meta name="description" content="Portafolio digital personal de Zephyr, desarrollador independiente enfocado en desarrollo de software, tecnologías web, ecosistemas digitales e inteligencia artificial experimental." />
-  <meta name="keywords" content="Zephyr, desarrollador independiente, software, desarrollo web, Kotlin, Firebase, Cloudflare, Gemini API, OxygeNMedia, MuZicBit, CURRIS.SITE" />
-  <meta name="author" content="Zephyr" />
-  <meta name="robots" content="index, follow" />
-  <meta name="theme-color" content="#090A0F" />
-
-  <!-- Open Graph / Redes Sociales -->
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Zephyr" />
-  <meta property="og:title" content="Zephyr — Desarrollador Independiente" />
-  <meta property="og:description" content="IN SEARCH OF A NEARER FUTURE. Proyectos, ecosistema digital y laboratorio tecnológico de Zephyr." />
-  <meta property="og:locale" content="es_ES" />
-
-  <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Zephyr — Desarrollador Independiente" />
-  <meta name="twitter:description" content="IN SEARCH OF A NEARER FUTURE. Desarrollo de software, web e IA experimental." />
-
-  <!-- Favicon SVG Dinámico con Emblema Geométrico Globo/Red de Zephyr -->
-  <link id="dynamic-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23090A0F'/%3E%3Cg fill='none' stroke='%232563EB' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='32' cy='32' r='20'/%3E%3Cellipse cx='32' cy='32' rx='9.5' ry='20'/%3E%3Cpath d='M13 26h38M13 38h38'/%3E%3Ccircle cx='32' cy='12' r='2.2' fill='%23F8FAFC' stroke='none'/%3E%3Ccircle cx='49' cy='38' r='2.2' fill='%232563EB' stroke='none'/%3E%3C/g%3E%3C/svg%3E" />
-
-  <!-- Tipografías Editoriales: Inter, Plus Jakarta Sans y JetBrains Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-
-  <style>
-    /* ==========================================================================
-       1. TOKENS DE DISEÑO Y SISTEMA DE TEMAS (DISEÑO EDITORIAL SUIZO + SOFTWARE)
-       ========================================================================== */
-    :root {
-      /* Tipografía */
-      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      --font-display: 'Plus Jakarta Sans', 'Inter', sans-serif;
-      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-
-      /* Acento Principal */
-      --accent: #2563EB;
-      --accent-hover: #1D4ED8;
-      --accent-subtle: rgba(37, 99, 235, 0.12);
-      --accent-border: rgba(37, 99, 235, 0.35);
-
-      /* Estados Semánticos Discretos */
-      --status-active: #10B981;
-      --status-active-bg: rgba(16, 185, 129, 0.1);
-      --status-dev: #3B82F6;
-      --status-dev-bg: rgba(59, 130, 246, 0.1);
-      --status-planned: #F59E0B;
-      --status-planned-bg: rgba(245, 158, 11, 0.1);
-
-      /* Geometría y Espaciado */
-      --radius-sm: 6px;
-      --radius-md: 10px;
-      --radius-lg: 14px;
-      --container-max: 1180px;
-      --header-height: 72px;
-
-      /* Transiciones */
-      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-      --duration-fast: 180ms;
-      --duration-base: 280ms;
-    }
-
-    /* Tema Oscuro Predeterminado */
-    [data-theme="dark"] {
-      --bg-primary: #090A0F;
-      --bg-secondary: #11131A;
-      --bg-tertiary: #161923;
-      --bg-elevated: #1A1E2B;
-      --header-bg: rgba(9, 10, 15, 0.84);
-
-      --text-primary: #F8FAFC;
-      --text-secondary: #94A3B8;
-      --text-muted: #64748B;
-
-      --border-subtle: rgba(248, 250, 252, 0.08);
-      --border-strong: rgba(248, 250, 252, 0.15);
-      --grid-line: rgba(248, 250, 252, 0.03);
-      --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.45), 0 8px 24px rgba(0, 0, 0, 0.25);
-    }
-
-    /* Tema Claro Opcional */
-    [data-theme="light"] {
-      --bg-primary: #F8FAFC;
-      --bg-secondary: #FFFFFF;
-      --bg-tertiary: #F1F5F9;
-      --bg-elevated: #FFFFFF;
-      --header-bg: rgba(248, 250, 252, 0.86);
-
-      --text-primary: #0F172A;
-      --text-secondary: #475569;
-      --text-muted: #64748B;
-
-      --border-subtle: rgba(15, 23, 42, 0.09);
-      --border-strong: rgba(15, 23, 42, 0.16);
-      --grid-line: rgba(15, 23, 42, 0.035);
-      --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.05), 0 8px 20px rgba(15, 23, 42, 0.04);
-    }
-
-    /* ==========================================================================
-       2. RESET Y BASE EDITORIAL
-       ========================================================================== */
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: calc(var(--header-height) + 24px);
-      font-size: 16px;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
-
-    body {
-      font-family: var(--font-sans);
-      background-color: var(--bg-primary);
-      color: var(--text-primary);
-      line-height: 1.65;
-      overflow-x: hidden;
-      transition: background-color var(--duration-base) var(--ease-out),
-                  color var(--duration-base) var(--ease-out);
-      background-image:
-        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-      background-size: 64px 64px;
-    }
-
-    /* Accesibilidad: Enlace de salto */
-    .skip-link {
-      position: fixed;
-      top: -100px;
-      left: 16px;
-      z-index: 1000;
-      background: var(--accent);
-      color: #FFFFFF;
-      padding: 10px 18px;
-      border-radius: var(--radius-sm);
-      font-family: var(--font-mono);
-      font-size: 0.85rem;
-      text-decoration: none;
-      transition: top var(--duration-fast) var(--ease-out);
-    }
-
-    .skip-link:focus {
-      top: 16px;
-    }
-
-    /* Enfoque accesible consistente */
-    :focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 3px;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    button {
-      font-family: inherit;
-      cursor: pointer;
-      border: none;
-      background: none;
-      color: inherit;
-    }
-
-    ul, ol {
-      list-style: none;
-    }
-
-    img, svg {
-      display: block;
-      max-width: 100%;
-    }
-
-    /* ==========================================================================
-       3. UTILIDADES DE LAYOUT Y TIPOGRAFÍA SUIZA
-       ========================================================================== */
-    .container {
-      width: 100%;
-      max-width: var(--container-max);
-      margin-inline: auto;
-      padding-inline: clamp(1.25rem, 4vw, 2.5rem);
-    }
-
-    .section {
-      padding-block: clamp(4.5rem, 9vw, 7rem);
-      border-bottom: 1px solid var(--border-subtle);
-      position: relative;
-    }
-
-    .section-header {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1rem;
-      margin-bottom: clamp(2.5rem, 5vw, 3.75rem);
-      padding-bottom: 1.5rem;
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    @media (min-width: 860px) {
-      .section-header {
-        grid-template-columns: 240px 1fr;
-        align-items: end;
-        gap: 2.5rem;
-      }
-    }
-
-    .section-index {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--accent);
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .section-index::before {
-      content: "";
-      width: 18px;
-      height: 1px;
-      background-color: var(--accent);
-    }
-
-    .section-title {
-      font-family: var(--font-display);
-      font-size: clamp(1.75rem, 3.2vw, 2.4rem);
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      line-height: 1.15;
-      color: var(--text-primary);
-    }
-
-    .section-subtitle {
-      margin-top: 0.65rem;
-      color: var(--text-secondary);
-      font-size: 1.02rem;
-      max-width: 64ch;
-    }
-
-    /* Botones minimalistas */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.6rem;
-      padding: 0.78rem 1.35rem;
-      border-radius: var(--radius-md);
-      font-size: 0.92rem;
-      font-weight: 500;
-      letter-spacing: -0.01em;
-      transition: transform var(--duration-fast) var(--ease-out),
-                  background-color var(--duration-fast) var(--ease-out),
-                  border-color var(--duration-fast) var(--ease-out),
-                  box-shadow var(--duration-fast) var(--ease-out);
-      min-height: 44px;
-    }
-
-    .btn:active {
-      transform: translateY(1px);
-    }
-
-    .btn-primary {
-      background-color: var(--accent);
-      color: #FFFFFF;
-      border: 1px solid var(--accent);
-    }
-
-    .btn-primary:hover {
-      background-color: var(--accent-hover);
-      border-color: var(--accent-hover);
-      box-shadow: 0 4px 18px rgba(37, 99, 235, 0.28);
-    }
-
-    .btn-secondary {
-      background-color: var(--bg-secondary);
-      color: var(--text-primary);
-      border: 1px solid var(--border-strong);
-    }
-
-    .btn-secondary:hover {
-      background-color: var(--bg-tertiary);
-      border-color: var(--accent-border);
-    }
-
-    /* ==========================================================================
-       4. HEADER FIJO Y NAVEGACIÓN RESPONSIVE
-       ========================================================================== */
-    .site-header {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: var(--header-height);
-      z-index: 900;
-      background-color: var(--header-bg);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border-subtle);
-      transition: background-color var(--duration-base) var(--ease-out),
-                  border-color var(--duration-base) var(--ease-out);
-    }
-
-    .header-inner {
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1.5rem;
-    }
-
-    .brand-logo {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.75rem;
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 1.15rem;
-      letter-spacing: 0.04em;
-      color: var(--text-primary);
-    }
-
-    .brand-logo svg {
-      width: 30px;
-      height: 30px;
-      flex-shrink: 0;
-      transition: transform 0.5s var(--ease-out);
-    }
-
-    .brand-logo:hover svg {
-      transform: rotate(18deg);
-    }
-
-    .brand-tag {
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      font-weight: 500;
-      padding: 2px 6px;
-      border-radius: 4px;
-      background: var(--accent-subtle);
-      color: var(--accent);
-      border: 1px solid var(--accent-border);
-      letter-spacing: 0.04em;
-    }
-
-    .nav-desktop {
-      display: none;
-      align-items: center;
-      gap: 0.25rem;
-    }
-
-    @media (min-width: 920px) {
-      .nav-desktop {
-        display: flex;
-      }
-    }
-
-    .nav-link {
-      font-size: 0.88rem;
-      font-weight: 500;
-      color: var(--text-secondary);
-      padding: 0.5rem 0.85rem;
-      border-radius: var(--radius-sm);
-      transition: color var(--duration-fast) var(--ease-out),
-                  background-color var(--duration-fast) var(--ease-out);
-    }
-
-    .nav-link:hover,
-    .nav-link.active {
-      color: var(--text-primary);
-      background-color: var(--bg-tertiary);
-    }
-
-    .nav-link.active {
-      color: var(--accent);
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .icon-btn {
-      width: 40px;
-      height: 40px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border-subtle);
-      background-color: var(--bg-secondary);
-      color: var(--text-primary);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: border-color var(--duration-fast) var(--ease-out),
-                  background-color var(--duration-fast) var(--ease-out);
-    }
-
-    .icon-btn:hover {
-      border-color: var(--accent-border);
-      background-color: var(--bg-tertiary);
-    }
-
-    .mobile-menu-btn {
-      display: inline-flex;
-    }
-
-    @media (min-width: 920px) {
-      .mobile-menu-btn {
-        display: none;
-      }
-    }
-
-    /* Cajón de Navegación Móvil */
-    .mobile-drawer {
-      position: fixed;
-      top: var(--header-height);
-      left: 0;
-      right: 0;
-      background-color: var(--bg-secondary);
-      border-bottom: 1px solid var(--border-strong);
-      padding: 1.25rem clamp(1.25rem, 4vw, 2.5rem) 1.75rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.35rem;
-      z-index: 890;
-      transform: translateY(-110%);
-      opacity: 0;
-      visibility: hidden;
-      transition: transform var(--duration-base) var(--ease-out),
-                  opacity var(--duration-base) var(--ease-out),
-                  visibility var(--duration-base);
-    }
-
-    .mobile-drawer.open {
-      transform: translateY(0);
-      opacity: 1;
-      visibility: visible;
-    }
-
-    .mobile-drawer .nav-link {
-      padding: 0.85rem 1rem;
-      font-size: 1rem;
-      border: 1px solid transparent;
-    }
-
-    .mobile-drawer .nav-link.active {
-      border-color: var(--border-subtle);
-      background-color: var(--bg-tertiary);
-    }
-
-    /* ==========================================================================
-       5. SECCIÓN 1: INICIO (HERO EDITORIAL + GLOBO VECTORIAL INTERACTIVO)
-       ========================================================================== */
-    .hero-section {
-      padding-top: calc(var(--header-height) + clamp(3.5rem, 8vw, 6rem));
-      padding-bottom: clamp(4.5rem, 8vw, 6.5rem);
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 3rem;
-      align-items: center;
-    }
-
-    @media (min-width: 960px) {
-      .hero-grid {
-        grid-template-columns: 1.25fr 0.75fr;
-        gap: 4rem;
-      }
-    }
-
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.6rem;
-      padding: 0.4rem 0.85rem;
-      border-radius: 999px;
-      background-color: var(--bg-secondary);
-      border: 1px solid var(--border-strong);
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      color: var(--text-secondary);
-      margin-bottom: 1.5rem;
-    }
-
-    .status-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background-color: var(--accent);
-      box-shadow: 0 0 0 3px var(--accent-subtle);
-    }
-
-    .hero-title {
-      font-family: var(--font-display);
-      font-size: clamp(3rem, 7vw, 5.25rem);
-      font-weight: 800;
-      letter-spacing: -0.04em;
-      line-height: 0.98;
-      color: var(--text-primary);
-    }
-
-    .hero-motto {
-      margin-top: 1.15rem;
-      font-family: var(--font-mono);
-      font-size: clamp(0.88rem, 1.4vw, 1.05rem);
-      font-weight: 500;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--accent);
-    }
-
-    .hero-manifesto {
-      margin-top: 1.5rem;
-      font-size: clamp(1.02rem, 1.35vw, 1.15rem);
-      color: var(--text-secondary);
-      max-width: 58ch;
-      line-height: 1.7;
-    }
-
-    .hero-actions {
-      margin-top: 2.25rem;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.85rem;
-    }
-
-    .hero-meta-strip {
-      margin-top: 3rem;
-      padding-top: 1.5rem;
-      border-top: 1px solid var(--border-subtle);
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 1.25rem;
-    }
-
-    .meta-item-label {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text-muted);
-    }
-
-    .meta-item-value {
-      margin-top: 0.25rem;
-      font-size: 0.92rem;
-      font-weight: 500;
-      color: var(--text-primary);
-    }
-
-    /* Visualización del Globo/Red de Zephyr */
-    .globe-stage {
-      position: relative;
-      aspect-ratio: 1 / 1;
-      max-width: 400px;
-      width: 100%;
-      margin-inline: auto;
-      background-color: var(--bg-secondary);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      padding: 1.5rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      box-shadow: var(--shadow-card);
-    }
-
-    .globe-stage-header,
-    .globe-stage-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      color: var(--text-muted);
-      letter-spacing: 0.05em;
-    }
-
-    .globe-svg-wrap {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0.75rem;
-    }
-
-    .zephyr-globe-art {
-      width: 100%;
-      height: auto;
-      max-width: 260px;
-      cursor: crosshair;
-    }
-
-    .globe-meridian {
-      transition: rx 0.35s var(--ease-out), stroke 0.25s var(--ease-out);
-    }
-
-    .globe-node {
-      transition: transform 0.25s var(--ease-out);
-      transform-origin: center;
-    }
-
-    /* ==========================================================================
-       6. SECCIÓN 2: SOBRE MÍ (PERFIL Y FILOSOFÍA DE DESARROLLO)
-       ========================================================================== */
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 2.5rem;
-    }
-
-    @media (min-width: 900px) {
-      .about-grid {
-        grid-template-columns: 1.1fr 0.9fr;
-        gap: 3.5rem;
-        align-items: start;
-      }
-    }
-
-    .about-narrative {
-      display: flex;
-      flex-direction: column;
-      gap: 1.25rem;
-      font-size: 1.03rem;
-      color: var(--text-secondary);
-    }
-
-    .about-narrative p strong {
-      color: var(--text-primary);
-      font-weight: 600;
-    }
-
-    .principles-panel {
-      background-color: var(--bg-secondary);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-    }
-
-    .principles-header {
-      padding: 1rem 1.35rem;
-      border-bottom: 1px solid var(--border-subtle);
-      background-color: var(--bg-tertiary);
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--text-secondary);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .principle-item {
-      padding: 1.25rem 1.35rem;
-      border-bottom: 1px solid var(--border-subtle);
-      display: grid;
-      grid-template-columns: 36px 1fr;
-      gap: 0.85rem;
-      align-items: start;
-    }
-
-    .principle-item:last-child {
-      border-bottom: none;
-    }
-
-    .principle-num {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--accent);
-      padding-top: 2px;
-    }
-
-    .principle-title {
-      font-family: var(--font-display);
-      font-size: 0.98rem;
-      font-weight: 600;
-      color: var(--text-primary);
-    }
-
-    .principle-desc {
-      margin-top: 0.3rem;
-      font-size: 0.9rem;
-      color: var(--text-secondary);
-      line-height: 1.55;
-    }
-
-    /* ==========================================================================
-       7. SECCIÓN 3: PROYECTOS (FILTROS + TARJETAS TÉCNICAS)
-       ========================================================================== */
-    .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      margin-bottom: 2rem;
-    }
-
-    .filter-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-
-    .filter-btn {
-      padding: 0.5rem 1rem;
-      border-radius: var(--radius-sm);
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      color: var(--text-secondary);
-      background-color: var(--bg-secondary);
-      border: 1px solid var(--border-subtle);
-      transition: all var(--duration-fast) var(--ease-out);
-      min-height: 38px;
-    }
-
-    .filter-btn:hover {
-      color: var(--text-primary);
-      border-color: var(--border-strong);
-    }
-
-    .filter-btn.active {
-      background-color: var(--accent-subtle);
-      color: var(--accent);
-      border-color: var(--accent-border);
-      font-weight: 600;
-    }
-
-    .projects-count {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      color: var(--text-muted);
-    }
-
-    .projects-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1.5rem;
-    }
-
-    @media (min-width: 720px) {
-      .projects-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    .project-card {
-      background-color: var(--bg-secondary);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      transition: border-color var(--duration-base) var(--ease-out),
-                  transform var(--duration-base) var(--ease-out),
-                  box-shadow var(--duration-base) var(--ease-out);
-    }
-
-    .project-card:hover {
-      border-color: var(--accent-border);
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-card);
-    }
-
-    /* Esquema visual técnico minimalista por proyecto */
-    .project-blueprint {
-      height: 136px;
-      background-color: var(--bg-tertiary);
-      border-bottom: 1px solid var(--border-subtle);
-      padding: 1rem 1.25rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .blueprint-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      z-index: 2;
-    }
-
-    .blueprint-domain {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      color: var(--text-muted);
-    }
-
-    .status-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      font-weight: 500;
-    }
-
-    .status-badge::before {
-      content: "";
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-    }
-
-    .status-badge[data-status="active"] {
-      background-color: var(--status-active-bg);
-      color: var(--status-active);
-      border: 1px solid rgba(16, 185, 129, 0.25);
-    }
-
-    .status-badge[data-status="active"]::before {
-      background-color: var(--status-active);
-    }
-
-    .status-badge[data-status="dev"] {
-      background-color: var(--status-dev-bg);
-      color: var(--status-dev);
-      border: 1px solid rgba(59, 130, 246, 0.25);
-    }
-
-    .status-badge[data-status="dev"]::before {
-      background-color: var(--status-dev);
-    }
-
-    .status-badge[data-status="independent"] {
-      background-color: var(--accent-subtle);
-      color: var(--accent);
-      border: 1px solid var(--accent-border);
-    }
-
-    .status-badge[data-status="independent"]::before {
-      background-color: var(--accent);
-    }
-
-    .blueprint-graphic {
-      width: 100%;
-      height: 68px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      opacity: 0.9;
-    }
-
-    .project-body {
-      padding: 1.5rem;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-      gap: 1rem;
-    }
-
-    .project-title-row {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 0.75rem;
-    }
-
-    .project-title {
-      font-family: var(--font-display);
-      font-size: 1.25rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: var(--text-primary);
-    }
-
-    .project-category {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--text-muted);
-      text-transform: uppercase;
-    }
-
-    .project-desc {
-      font-size: 0.94rem;
-      color: var(--text-secondary);
-      line-height: 1.6;
-    }
-
-    .project-highlights {
-      display: flex;
-      flex-direction: column;
-      gap: 0.45rem;
-      padding-top: 0.25rem;
-    }
-
-    .project-highlights li {
-      font-size: 0.86rem;
-      color: var(--text-secondary);
-      display: flex;
-      align-items: flex-start;
-      gap: 0.55rem;
-    }
-
-    .project-highlights li svg {
-      width: 15px;
-      height: 15px;
-      color: var(--accent);
-      flex-shrink: 0;
-      margin-top: 3px;
-    }
-
-    /* Hoja de ruta / Nota editable transparente */
-    .project-note-box {
-      padding: 0.85rem 1rem;
-      border-radius: var(--radius-sm);
-      background-color: var(--bg-tertiary);
-      border: 1px dashed var(--border-strong);
-      font-size: 0.83rem;
-      color: var(--text-secondary);
-    }
-
-    .project-note-label {
-      display: inline-block;
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--status-planned);
-      margin-bottom: 0.3rem;
-      font-weight: 600;
-    }
-
-    .project-note-label.editable-tag {
-      color: var(--text-muted);
-    }
-
-    .project-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-      margin-top: auto;
-      padding-top: 0.5rem;
-    }
-
-    .tech-chip {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      padding: 3px 8px;
-      border-radius: 4px;
-      background-color: var(--bg-tertiary);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-secondary);
-    }
-
-    .project-footer {
-      padding: 1rem 1.5rem;
-      border-top: 1px solid var(--border-subtle);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-    }
-
-    .project-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      font-size: 0.88rem;
-      font-weight: 500;
-      color: var(--accent);
-      transition: color var(--duration-fast) var(--ease-out);
-    }
-
-    .project-link:hover {
-      color: var(--accent-hover);
-      text-decoration: underline;
-      text-underline-offset: 4px;
-    }
-
-    /* ==========================================================================
-       8. SECCIÓN 4: TECNOLOGÍAS (SIN PORCENTAJES INVENTADOS)
-       ========================================================================== */
-    .tech-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
-      gap: 1rem;
-    }
-
-    .tech-card {
-      background-color: var(--bg-secondary);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 1.25rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.85rem;
-      transition: border-color var(--duration-fast) var(--ease-out),
-                  background-color var(--duration-fast) var(--ease-out);
-    }
-
-    .tech-card:hover {
-      border-color: var(--accent-border);
-      background-color: var(--bg-elevated);
-    }
-
-    .tech-card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-    }
-
-    .tech-icon-box {
-      width: 38px;
-      height: 38px;
-      border-radius: var(--radius-sm);
-      background-color: var(--bg-tertiary);
-      border: 1px solid var(--border-subtle);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--text-primary);
-    }
-
-    .tech-icon-box svg {
-      width: 20px;
-      height: 20px;
-    }
-
-    .tech-domain-tag {
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .tech-name {
-      font-family: var(--font-display);
-      font-size: 1.02rem;
-      font-weight: 600;
-      color: var(--text-primary);
-    }
-
-    .tech-role {
-      font-size: 0.86rem;
-      color: var(--text-secondary);
-      line-height: 1.5;
-    }
-
-    /* ==========================================================================
-       9. SECCIÓN 5: LABORATORIO (EXPERIMENTACIÓN Y HOJA DE RUTA)
-       ========================================================================== */
-    .lab-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1.25rem;
-    }
-
-    @media (min-width: 820px) {
-      .lab-grid {
-        grid-template-columns: repeat(3, 1fr);
-      }
-    }
-
-    .lab-card {
-      background-color: var(--bg-secondary);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      padding: 1.5rem;
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-
-    .lab-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-    }
-
-    .lab-id {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--text-muted);
-    }
-
-    .lab-stage {
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      padding: 3px 8px;
-      border-radius: 4px;
-      background-color: var(--status-planned-bg);
-      color: var(--status-planned);
-      border: 1px solid rgba(245, 158, 11, 0.25);
-    }
-
-    .lab-title {
-      font-family: var(--font-display);
-      font-size: 1.12rem;
-      font-weight: 700;
-      color: var(--text-primary);
-      line-height: 1.3;
-    }
-
-    .lab-desc {
-      font-size: 0.91rem;
-      color: var(--text-secondary);
-      line-height: 1.6;
-    }
-
-    .lab-scope {
-      margin-top: auto;
-      padding-top: 0.85rem;
-      border-top: 1px solid var(--border-subtle);
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      color: var(--text-muted);
-    }
-
-    /* ==========================================================================
-       10. SECCIÓN 6: CONTACTO Y REDES SOCIALES
-       ========================================================================== */
-    .contact-layout {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 2rem;
-    }
-
-    @media (min-width: 860px) {
-      .contact-layout {
-        grid-template-columns: 1fr 1fr;
-        gap: 3rem;
-        align-items: start;
-      }
-    }
-
-    .email-card {
-      background-color: var(--bg-secondary);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-lg);
-      padding: 1.75rem;
-      display: flex;
-      flex-direction: column;
-      gap: 1.25rem;
-    }
-
-    .email-label {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--accent);
-    }
-
-    .email-address {
-      font-family: var(--font-mono);
-      font-size: clamp(1rem, 2vw, 1.25rem);
-      font-weight: 600;
-      color: var(--text-primary);
-      word-break: break-all;
-    }
-
-    .email-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-    }
-
-    .copy-feedback {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      color: var(--status-active);
-      min-height: 1.2em;
-    }
-
-    .social-list {
-      display: flex;
-      flex-direction: column;
-      gap: 0.85rem;
-    }
-
-    .social-card {
-      background-color: var(--bg-secondary);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 1.1rem 1.35rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      transition: border-color var(--duration-fast) var(--ease-out),
-                  transform var(--duration-fast) var(--ease-out);
-    }
-
-    .social-card:hover {
-      border-color: var(--accent-border);
-      transform: translateX(3px);
-    }
-
-    .social-info {
-      display: flex;
-      align-items: center;
-      gap: 0.95rem;
-    }
-
-    .social-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: var(--radius-sm);
-      background-color: var(--bg-tertiary);
-      border: 1px solid var(--border-subtle);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--text-primary);
-      flex-shrink: 0;
-    }
-
-    .social-platform {
-      font-family: var(--font-display);
-      font-size: 0.98rem;
-      font-weight: 600;
-      color: var(--text-primary);
-    }
-
-    .social-handle {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      color: var(--text-secondary);
-    }
-
-    /* ==========================================================================
-       11. FOOTER
-       ========================================================================== */
-    .site-footer {
-      padding-block: 3rem;
-      background-color: var(--bg-secondary);
-    }
-
-    .footer-inner {
-      display: flex;
-      flex-direction: column;
-      gap: 2rem;
-    }
-
-    @media (min-width: 768px) {
-      .footer-inner {
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-      }
-    }
-
-    .footer-brand {
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-    }
-
-    .footer-motto {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      letter-spacing: 0.14em;
-      color: var(--accent);
-    }
-
-    .footer-copy {
-      font-size: 0.84rem;
-      color: var(--text-muted);
-    }
-
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1.25rem;
-    }
-
-    .footer-links a {
-      font-size: 0.86rem;
-      color: var(--text-secondary);
-      transition: color var(--duration-fast) var(--ease-out);
-    }
-
-    .footer-links a:hover {
-      color: var(--text-primary);
-    }
-
-    /* ==========================================================================
-       12. ANIMACIONES SUTILES Y ACCESIBILIDAD DE MOVIMIENTO
-       ========================================================================== */
-    .reveal {
-      opacity: 0;
-      transform: translateY(14px);
-      transition: opacity 0.55s var(--ease-out), transform 0.55s var(--ease-out);
-    }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-      .reveal {
-        opacity: 1;
-        transform: none;
-        transition: none;
-      }
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-      }
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Zephyr — Desarrollador independiente · In search of a nearer future</title>
+  <meta name="description" content="Portafolio de Zephyr, desarrollador independiente. Proyectos web y Android: OxygeNMedia, CURRIS.SITE, MuZicBit, UNR, OxygeNGums y MusicFile.site.">
+  <meta name="theme-color" content="#06080d">
+  <meta property="og:title" content="Zephyr — In search of a nearer future">
+  <meta property="og:description" content="Desarrollador independiente. Proyectos web, Android y experimentos interactivos.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/cabinet-grotesk-800.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/general-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/effects.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <script type="module" src="js/main.js"></script>
 </head>
 <body>
-  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+<a class="skip" href="#main">Saltar al contenido</a>
 
-  <!-- ========================================================================
-       HEADER FIJO MINIMALISTA
-       ======================================================================== -->
-  <header class="site-header" role="banner">
-    <div class="container header-inner">
-      <a href="#inicio" class="brand-logo" aria-label="Zephyr — Inicio">
-        <!-- Emblema Geométrico Globo/Red de Zephyr -->
-        <svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
-          <circle cx="18" cy="18" r="14" stroke="currentColor" stroke-width="1.6" />
-          <ellipse cx="18" cy="18" rx="6.8" ry="14" stroke="#2563EB" stroke-width="1.6" />
-          <path d="M4.8 14h26.4M4.8 22h26.4" stroke="currentColor" stroke-width="1.3" stroke-opacity="0.7" />
-          <circle cx="18" cy="4" r="2" fill="#2563EB" />
-          <circle cx="29.5" cy="22" r="2" fill="currentColor" />
-        </svg>
-        <span>ZEPHYR</span>
-        <span class="brand-tag">DEV</span>
-      </a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 14v6h6M20 10V4h-6M4 20l7-7M20 4l-7 7"/></symbol>
+    <symbol id="i-flip" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></symbol>
+    <symbol id="i-gh" viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></symbol>
+    <symbol id="i-tt" viewBox="0 0 24 24"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.4 2.6 2.4 4.6 5 5"/></symbol>
+    <symbol id="i-gyro" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M3 9c-1 2-1 4 0 6M21 9c1 2 1 4 0 6M11 18.5h2"/></symbol>
+    <symbol id="i-touch" viewBox="0 0 24 24"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11m0-1.5a1.5 1.5 0 0 1 3 0V11m0-.5a1.5 1.5 0 0 1 3 0v3.5a7 7 0 0 1-7 7h-.5a6 6 0 0 1-4.6-2.2L3.6 15a1.6 1.6 0 0 1 2.4-2.1L9 15.5"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol>
+  </defs>
+</svg>
 
-      <nav class="nav-desktop" aria-label="Navegación principal">
-        <a href="#inicio" class="nav-link active" data-nav>Inicio</a>
-        <a href="#sobre-mi" class="nav-link" data-nav>Sobre mí</a>
-        <a href="#proyectos" class="nav-link" data-nav>Proyectos</a>
-        <a href="#tecnologias" class="nav-link" data-nav>Tecnologías</a>
-        <a href="#laboratorio" class="nav-link" data-nav>Laboratorio</a>
-        <a href="#contacto" class="nav-link" data-nav>Contacto</a>
-      </nav>
+<header class="nav" id="nav">
+  <div class="nav__inner">
+    <a class="wordmark ripple press" href="#inicio" aria-label="Zephyr — ir al inicio"><span class="wordmark__z" aria-hidden="true">Z</span><span>ZEPHYR</span></a>
+    <nav class="nav__links" aria-label="Principal">
+      <a class="nav__link ripple press" href="#sobre">Sobre mí</a>
+      <a class="nav__link ripple press" href="#proyectos">Proyectos</a>
+      <a class="nav__link ripple press" href="#stack">Tecnologías</a>
+      <a class="nav__link ripple press" href="#experimentos">Experimentos</a>
+    </nav>
+    <a class="btn btn--primary btn--sm ripple press nav__cta" href="#contacto">Contacto</a>
+    <button class="nav__toggle ripple press" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Abrir menú"><svg class="i"><use href="#i-menu"/></svg></button>
+  </div>
+  <div class="sheet" id="sheet" hidden>
+    <a class="sheet__link ripple press" href="#sobre"><span class="mono">01</span>Sobre mí</a>
+    <a class="sheet__link ripple press" href="#proyectos"><span class="mono">02</span>Proyectos</a>
+    <a class="sheet__link ripple press" href="#stack"><span class="mono">03</span>Tecnologías</a>
+    <a class="sheet__link ripple press" href="#experimentos"><span class="mono">04</span>Experimentos</a>
+    <a class="sheet__link ripple press" href="#contacto"><span class="mono">05</span>Contacto</a>
+  </div>
+</header>
 
-      <div class="header-actions">
-        <button
-          id="theme-toggle"
-          class="icon-btn"
-          type="button"
-          aria-label="Cambiar entre tema oscuro y claro"
-          title="Cambiar tema"
-        >
-          <!-- Icono dinámico inyectado por JS -->
-        </button>
-
-        <button
-          id="mobile-menu-toggle"
-          class="icon-btn mobile-menu-btn"
-          type="button"
-          aria-expanded="false"
-          aria-controls="mobile-drawer"
-          aria-label="Abrir menú de navegación"
-        >
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-            <line x1="4" y1="7" x2="20" y2="7" />
-            <line x1="4" y1="12" x2="20" y2="12" />
-            <line x1="4" y1="17" x2="20" y2="17" />
-          </svg>
-        </button>
+<main id="main">
+  <!-- ============ HERO · CU05 Spotlight + CD11 Dynamic light + TC08 Multitouch field ============ -->
+  <section class="hero" id="inicio" aria-labelledby="hero-title" data-fx="CU·05 · CD·11 · TC·08">
+    <canvas class="hero__field" aria-hidden="true"></canvas>
+    <div class="hero__spot" aria-hidden="true"></div>
+    <div class="hero__lights" aria-hidden="true">
+      <span class="lit lit--a" style="--x:12%;--y:26%"><b>&lt;/&gt;</b></span>
+      <span class="lit lit--b" style="--x:86%;--y:22%"><b>Kt</b></span>
+      <span class="lit lit--c" style="--x:80%;--y:74%"><b>{ }</b></span>
+      <span class="lit lit--d" style="--x:16%;--y:78%"><b>Z</b></span>
+    </div>
+    <div class="hero__inner wrap">
+      <p class="eyebrow"><span class="pulse" aria-hidden="true"></span>Desarrollador independiente</p>
+      <h1 class="hero__title" id="hero-title">ZEPHYR</h1>
+      <p class="hero__slogan mono">IN SEARCH OF A <span class="grad-text">NEARER FUTURE</span></p>
+      <p class="hero__lead">Construyo plataformas web, apps Android y herramientas digitales propias: de comunidades y catálogos a un reproductor de música Hi-Res. Cada proyecto es un paso hacia un futuro un poco más cercano.</p>
+      <div class="hero__cta">
+        <a class="btn btn--primary ripple press" href="#proyectos">Explorar proyectos <svg class="i"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn--ghost ripple press" href="#contacto">Contacto</a>
       </div>
     </div>
-  </header>
+    <div class="hero__dock wrap">
+      <button class="chip ripple press field-toggle" type="button" aria-pressed="false"><svg class="i"><use href="#i-touch"/></svg><span class="field-toggle__label">Jugar con el campo</span></button>
+      <span class="chip chip--static mono field-count" aria-live="polite">0 contactos</span>
+      <a class="hero__scroll mono" href="#sobre">Desliza <span aria-hidden="true">↓</span></a>
+    </div>
+  </section>
 
-  <!-- Menú Móvil Desplegable -->
-  <nav id="mobile-drawer" class="mobile-drawer" aria-label="Navegación móvil">
-    <a href="#inicio" class="nav-link active" data-nav>Inicio</a>
-    <a href="#sobre-mi" class="nav-link" data-nav>Sobre mí</a>
-    <a href="#proyectos" class="nav-link" data-nav>Proyectos</a>
-    <a href="#tecnologias" class="nav-link" data-nav>Tecnologías</a>
-    <a href="#laboratorio" class="nav-link" data-nav>Laboratorio</a>
-    <a href="#contacto" class="nav-link" data-nav>Contacto</a>
-  </nav>
+  <!-- ============ ABOUT · TC04 Touch tilt ============ -->
+  <section class="section about" id="sobre" aria-labelledby="about-title">
+    <div class="wrap about__grid">
+      <div class="about__copy">
+        <p class="kicker mono"><span>01</span> Sobre mí</p>
+        <h2 class="h2" id="about-title">Diseño y programo mis propias <span class="grad-text">ideas digitales</span>.</h2>
+        <p>Soy Zephyr, desarrollador independiente. Trabajo por cuenta propia en proyectos que van desde plataformas web y comunidades en línea hasta aplicaciones para Android, y publico gran parte de mi código en GitHub.</p>
+        <p>Me interesa experimentar: probar tecnologías nuevas, construir herramientas que yo mismo uso y convertir cada idea en un servicio que funcione de verdad en internet.</p>
+        <ul class="facts" aria-label="Datos">
+          <li class="fact"><strong>6</strong><span>proyectos en línea</span></li>
+          <li class="fact"><strong>Web + Android</strong><span>plataformas</span></li>
+          <li class="fact"><strong>Independiente</strong><span>forma de trabajo</span></li>
+        </ul>
+      </div>
+      <figure class="idcard-stage" tabindex="0" aria-label="Tarjeta de identidad interactiva. Arrástrala o usa las flechas para inclinarla." data-fx="TC·04">
+        <div class="idcard">
+          <div class="idcard__layer idcard__bg" aria-hidden="true"></div>
+          <div class="idcard__layer idcard__ring" aria-hidden="true"></div>
+          <div class="idcard__layer idcard__content">
+            <div class="idcard__top mono"><span>ID · ZPHR</span><span>2.0</span></div>
+            <p class="idcard__mark" aria-hidden="true">Z</p>
+            <p class="idcard__name">Zephyr</p>
+            <p class="idcard__role">Desarrollador independiente</p>
+            <p class="idcard__slogan mono">IN SEARCH OF A NEARER FUTURE</p>
+            <p class="idcard__meta mono">github.com/ZephyrXVex4z</p>
+          </div>
+          <div class="idcard__glare" aria-hidden="true"></div>
+        </div>
+        <figcaption class="idcard__caption">
+          <span class="mono hint"><svg class="i"><use href="#i-touch"/></svg> Arrastra para inclinar</span>
+          <button class="chip ripple press gyro-btn" type="button" aria-pressed="false"><svg class="i"><use href="#i-gyro"/></svg>Giroscopio</button>
+          <span class="gyro-status" role="status"></span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
 
-  <!-- ========================================================================
-       CONTENIDO PRINCIPAL
-       ======================================================================== -->
-  <main id="main-content">
-
-    <!-- ======================================================================
-         SECCIÓN 1: INICIO (HERO EDITORIAL)
-         ====================================================================== -->
-    <section id="inicio" class="hero-section">
-      <div class="container hero-grid">
+  <!-- ============ PROJECTS · CD01 Tilt + CD07 Depth + CD09 Expand + CD08 Flip + TC06 Carousel + TC05 Swipe ============ -->
+  <section class="section projects" id="proyectos" aria-labelledby="projects-title">
+    <div class="wrap">
+      <div class="section-head">
         <div>
-          <div class="status-pill">
-            <span class="status-dot" aria-hidden="true"></span>
-            <span>Desarrollador Independiente</span>
-          </div>
-
-          <h1 class="hero-title">ZEPHYR</h1>
-          <p class="hero-motto">IN SEARCH OF A NEARER FUTURE</p>
-
-          <p class="hero-manifesto">
-            Construyo plataformas web, aplicaciones móviles y sistemas digitales propios con foco en arquitectura limpia, integración de servicios en la nube y experimentación práctica con inteligencia artificial.
-          </p>
-
-          <div class="hero-actions">
-            <a href="#proyectos" class="btn btn-primary">
-              <span>Explorar proyectos</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <line x1="5" y1="12" x2="19" y2="12" />
-                <polyline points="12 5 19 12 12 19" />
-              </svg>
-            </a>
-            <a href="#contacto" class="btn btn-secondary">
-              <span>Contacto directo</span>
-            </a>
-          </div>
-
-          <div class="hero-meta-strip">
-            <div>
-              <div class="meta-item-label">Enfoque Principal</div>
-              <div class="meta-item-value">Software, Web &amp; Ecosistemas</div>
-            </div>
-            <div>
-              <div class="meta-item-label">Exploración Activa</div>
-              <div class="meta-item-value">IA Aplicada &amp; Audio Móvil</div>
-            </div>
-            <div>
-              <div class="meta-item-label">Identidad</div>
-              <div class="meta-item-value">Desarrollo Independiente</div>
-            </div>
-          </div>
+          <p class="kicker mono"><span>02</span> Proyectos</p>
+          <h2 class="h2" id="projects-title">Seis proyectos, <span class="grad-text">todos en línea</span>.</h2>
         </div>
-
-        <!-- Visualización Vectorial Interactiva del Globo/Red de Zephyr -->
-        <aside class="globe-stage" aria-label="Emblema geométrico interactivo de Zephyr">
-          <div class="globe-stage-header">
-            <span>ZEPHYR // NET-GRID</span>
-            <span id="globe-coords">00.0°N 00.0°E</span>
-          </div>
-
-          <div class="globe-svg-wrap">
-            <svg
-              id="zephyr-globe-interactive"
-              class="zephyr-globe-art"
-              viewBox="0 0 240 240"
-              fill="none"
-              role="img"
-              aria-label="Globo terráqueo geométrico minimalista de Zephyr"
-            >
-              <!-- Retícula externa de precisión -->
-              <circle cx="120" cy="120" r="106" stroke="currentColor" stroke-opacity="0.12" stroke-width="1" stroke-dasharray="3 5" />
-              <line x1="120" y1="6" x2="120" y2="234" stroke="currentColor" stroke-opacity="0.12" stroke-width="1" />
-              <line x1="6" y1="120" x2="234" y2="120" stroke="currentColor" stroke-opacity="0.12" stroke-width="1" />
-
-              <!-- Esfera principal -->
-              <circle cx="120" cy="120" r="84" stroke="currentColor" stroke-opacity="0.75" stroke-width="1.6" />
-
-              <!-- Meridianos dinámicos -->
-              <ellipse id="meridian-1" class="globe-meridian" cx="120" cy="120" rx="34" ry="84" stroke="#2563EB" stroke-width="1.5" />
-              <ellipse id="meridian-2" class="globe-meridian" cx="120" cy="120" rx="64" ry="84" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.2" />
-
-              <!-- Paralelos -->
-              <path d="M44 84h152" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.2" />
-              <path d="M36 120h168" stroke="#2563EB" stroke-opacity="0.55" stroke-width="1.3" />
-              <path d="M44 156h152" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.2" />
-
-              <!-- Nodos de red -->
-              <circle class="globe-node" cx="120" cy="36" r="4" fill="#2563EB" />
-              <circle class="globe-node" cx="154" cy="120" r="4" fill="#2563EB" />
-              <circle class="globe-node" cx="86" cy="84" r="3.2" fill="currentColor" />
-              <circle class="globe-node" cx="148" cy="156" r="3.2" fill="currentColor" />
-            </svg>
-          </div>
-
-          <div class="globe-stage-footer">
-            <span>SISTEMA GLOBAL</span>
-            <span>INTERACTIVO</span>
-          </div>
-        </aside>
+        <div class="views" role="tablist" aria-label="Forma de explorar los proyectos">
+          <button class="view-tab ripple press" role="tab" id="tab-grid" aria-controls="view-grid" aria-selected="true" data-view="grid">Galería</button>
+          <button class="view-tab ripple press" role="tab" id="tab-tour" aria-controls="view-tour" aria-selected="false" data-view="tour" tabindex="-1">Recorrido</button>
+          <button class="view-tab ripple press" role="tab" id="tab-deck" aria-controls="view-deck" aria-selected="false" data-view="deck" tabindex="-1">Deslizar</button>
+          <span class="views__pill" aria-hidden="true"></span>
+        </div>
       </div>
-    </section>
 
-    <!-- ======================================================================
-         SECCIÓN 2: SOBRE MÍ
-         ====================================================================== -->
-    <section id="sobre-mi" class="section">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-index">01 / Perfil</span>
-          <div>
-            <h2 class="section-title">Sobre mí</h2>
-            <p class="section-subtitle">
-              Enfoque directo en construcción de software, aprendizaje continuo y desarrollo de proyectos independientes.
-            </p>
+      <div class="view" id="view-grid" role="tabpanel" aria-labelledby="tab-grid">
+        <p class="view__hint mono">Inclina las tarjetas con el cursor o el dedo · ábrelas para ver el detalle</p>
+        <ul class="pgrid" data-fx="CD·01 · CD·07 · CD·09"></ul>
+      </div>
+
+      <div class="view" id="view-tour" role="tabpanel" aria-labelledby="tab-tour" hidden>
+        <p class="view__hint mono">Arrastra con inercia · toca una tarjeta para girarla</p>
+        <div class="carousel" data-fx="TC·06 · CD·08">
+          <div class="car-vp" tabindex="0" aria-roledescription="carrusel" aria-label="Proyectos. Usa las flechas para moverte.">
+            <ul class="car-track"></ul>
           </div>
-        </div>
-
-        <div class="about-grid reveal">
-          <div class="about-narrative">
-            <p>
-              Soy <strong>Zephyr</strong>, desarrollador independiente enfocado en el desarrollo de software y las tecnologías web modernas. Dedico mi trabajo a diseñar, programar y mantener proyectos propios que combinan utilidad práctica con arquitecturas ordenadas.
-            </p>
-            <p>
-              Me interesa experimentar con <strong>inteligencia artificial</strong> y explorar cómo los modelos actuales pueden integrarse de manera útil en aplicaciones reales, herramientas web y flujos de trabajo cotidianos.
-            </p>
-            <p>
-              Disfruto el proceso completo de convertir una idea inicial en un producto funcional: desde estructurar la lógica y los servicios en la nube hasta cuidar la interfaz para que sea clara, rápida y comprensible.
-            </p>
-          </div>
-
-          <div class="principles-panel" aria-label="Principios de desarrollo">
-            <div class="principles-header">
-              <span>Filosofía de Trabajo</span>
-              <span>04 Principios</span>
-            </div>
-
-            <div class="principle-item">
-              <span class="principle-num">01</span>
-              <div>
-                <h3 class="principle-title">Funcionalidad sobre artificio</h3>
-                <p class="principle-desc">Priorizar sistemas estables, tiempos de carga rápidos y código mantenible antes que adornos innecesarios.</p>
-              </div>
-            </div>
-
-            <div class="principle-item">
-              <span class="principle-num">02</span>
-              <div>
-                <h3 class="principle-title">Ecosistemas conectados</h3>
-                <p class="principle-desc">Desarrollar herramientas y plataformas independientes que puedan dialogar entre sí mediante APIs y servicios modernos.</p>
-              </div>
-            </div>
-
-            <div class="principle-item">
-              <span class="principle-num">03</span>
-              <div>
-                <h3 class="principle-title">Experimentación constante</h3>
-                <p class="principle-desc">Probar nuevas tecnologías, modelos de IA y arquitecturas móviles de forma iterativa y transparente.</p>
-              </div>
-            </div>
-
-            <div class="principle-item">
-              <span class="principle-num">04</span>
-              <div>
-                <h3 class="principle-title">Claridad técnica</h3>
-                <p class="principle-desc">Documentar el estado real de cada proyecto, diferenciando con honestidad lo que está operativo de lo que sigue en desarrollo.</p>
-              </div>
-            </div>
+          <div class="car-ctrl">
+            <button class="round ripple press car-prev" type="button" aria-label="Proyecto anterior"><svg class="i"><use href="#i-left"/></svg></button>
+            <div class="car-dots" role="group" aria-label="Elegir proyecto"></div>
+            <button class="round ripple press car-next" type="button" aria-label="Proyecto siguiente"><svg class="i"><use href="#i-right"/></svg></button>
           </div>
         </div>
       </div>
-    </section>
 
-    <!-- ======================================================================
-         SECCIÓN 3: PROYECTOS (RENDERIZADO DINÁMICO DESDE JS)
-         ====================================================================== -->
-    <section id="proyectos" class="section">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-index">02 / Portafolio</span>
-          <div>
-            <h2 class="section-title">Proyectos</h2>
-            <p class="section-subtitle">
-              Ecosistemas digitales, plataformas web y aplicaciones móviles desarrolladas de forma independiente.
-            </p>
+      <div class="view" id="view-deck" role="tabpanel" aria-labelledby="tab-deck" hidden>
+        <p class="view__hint mono">Desliza la tarjeta superior a cualquier lado para pasar al siguiente</p>
+        <div class="deck" data-fx="TC·05">
+          <div class="swipe-stack" tabindex="0" aria-label="Pila de proyectos. Flechas izquierda o derecha para pasar."></div>
+          <div class="deck__ctrl">
+            <button class="round ripple press deck-prev" type="button" aria-label="Proyecto anterior"><svg class="i"><use href="#i-left"/></svg></button>
+            <span class="deck__count mono" aria-live="polite">01 / 06</span>
+            <button class="round ripple press deck-next" type="button" aria-label="Proyecto siguiente"><svg class="i"><use href="#i-right"/></svg></button>
+            <a class="btn btn--primary btn--sm ripple press deck-open" href="https://oxygenmedia.online" target="_blank" rel="noopener noreferrer">Abrir sitio <svg class="i"><use href="#i-ext"/></svg></a>
           </div>
-        </div>
-
-        <div class="filter-bar reveal" role="region" aria-label="Filtrar proyectos">
-          <div class="filter-group" role="tablist" aria-label="Categorías de proyectos">
-            <button class="filter-btn active" type="button" data-filter="all" role="tab" aria-selected="true">Todos</button>
-            <button class="filter-btn" type="button" data-filter="ecosistema" role="tab" aria-selected="false">Ecosistema</button>
-            <button class="filter-btn" type="button" data-filter="web" role="tab" aria-selected="false">Web</button>
-            <button class="filter-btn" type="button" data-filter="movil" role="tab" aria-selected="false">Móvil</button>
-          </div>
-          <span id="projects-count" class="projects-count" aria-live="polite">Mostrando 6 proyectos</span>
-        </div>
-
-        <!-- Contenedor dinámico poblado por js -->
-        <div id="projects-grid" class="projects-grid"></div>
-      </div>
-    </section>
-
-    <!-- ======================================================================
-         SECCIÓN 4: TECNOLOGÍAS
-         ====================================================================== -->
-    <section id="tecnologias" class="section">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-index">03 / Stack</span>
-          <div>
-            <h2 class="section-title">Tecnologías y Herramientas</h2>
-            <p class="section-subtitle">
-              Lenguajes, servicios en la nube e integraciones que utilizo habitualmente para construir y desplegar mis proyectos.
-            </p>
-          </div>
-        </div>
-
-        <!-- Contenedor dinámico poblado por js -->
-        <div id="tech-grid" class="tech-grid reveal"></div>
-      </div>
-    </section>
-
-    <!-- ======================================================================
-         SECCIÓN 5: LABORATORIO
-         ====================================================================== -->
-    <section id="laboratorio" class="section">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-index">04 / I+D</span>
-          <div>
-            <h2 class="section-title">Laboratorio</h2>
-            <p class="section-subtitle">
-              Espacio dedicado a ideas en exploración, prototipos técnicos y líneas de evolución futura. Estos elementos representan investigación activa y no funcionalidades finalizadas.
-            </p>
-          </div>
-        </div>
-
-        <!-- Contenedor dinámico poblado por js -->
-        <div id="lab-grid" class="lab-grid reveal"></div>
-      </div>
-    </section>
-
-    <!-- ======================================================================
-         SECCIÓN 6: CONTACTO Y REDES SOCIALES
-         ====================================================================== -->
-    <section id="contacto" class="section">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-index">05 / Directorio</span>
-          <div>
-            <h2 class="section-title">Contacto</h2>
-            <p class="section-subtitle">
-              Canales directos para consultas técnicas, intercambio de ideas o seguimiento de mis proyectos.
-            </p>
-          </div>
-        </div>
-
-        <div class="contact-layout reveal">
-          <div class="email-card">
-            <span class="email-label">Correo electrónico directo</span>
-            <p id="contact-email-text" class="email-address">zephyr.tech.gob@gmail.com</p>
-            <p class="project-desc">
-              Disponible para conversaciones relacionadas con desarrollo de software, colaboración técnica o comentarios sobre cualquiera de mis plataformas.
-            </p>
-
-            <div class="email-actions">
-              <button id="copy-email-btn" class="btn btn-primary" type="button">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
-                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-                </svg>
-                <span>Copiar correo</span>
-              </button>
-
-              <a href="mailto:zephyr.tech.gob@gmail.com" class="btn btn-secondary">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-                  <polyline points="22,6 12,13 2,6" />
-                </svg>
-                <span>Abrir cliente de correo</span>
-              </a>
-            </div>
-
-            <div id="copy-feedback" class="copy-feedback" role="status" aria-live="polite"></div>
-          </div>
-
-          <!-- Lista modular de redes sociales poblada desde JS -->
-          <div id="social-list" class="social-list" aria-label="Perfiles y redes sociales de Zephyr"></div>
         </div>
       </div>
-    </section>
-  </main>
-
-  <!-- ========================================================================
-       FOOTER
-       ======================================================================== -->
-  <footer class="site-footer" role="contentinfo">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <a href="#inicio" class="brand-logo" aria-label="Zephyr — Volver arriba">
-          <svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
-            <circle cx="18" cy="18" r="14" stroke="currentColor" stroke-width="1.6" />
-            <ellipse cx="18" cy="18" rx="6.8" ry="14" stroke="#2563EB" stroke-width="1.6" />
-            <path d="M4.8 14h26.4M4.8 22h26.4" stroke="currentColor" stroke-width="1.3" stroke-opacity="0.7" />
-            <circle cx="18" cy="4" r="2" fill="#2563EB" />
-          </svg>
-          <span>ZEPHYR</span>
-        </a>
-        <p class="footer-motto">IN SEARCH OF A NEARER FUTURE</p>
-        <p class="footer-copy">&copy; <span id="current-year"></span> Zephyr. Desarrollador independiente.</p>
-      </div>
-
-      <nav class="footer-links" aria-label="Enlaces del pie de página">
-        <a href="#inicio">Inicio</a>
-        <a href="#sobre-mi">Sobre mí</a>
-        <a href="#proyectos">Proyectos</a>
-        <a href="#tecnologias">Tecnologías</a>
-        <a href="#laboratorio">Laboratorio</a>
-        <a href="#contacto">Contacto</a>
-      </nav>
     </div>
-  </footer>
 
-  <!-- ========================================================================
-       ARQUITECTURA JAVASCRIPT MODULAR Y EDITABLE
-       ======================================================================== -->
-  <script>
-    /**
-     * CONFIGURACIÓN CENTRAL DEL PORTAFOLIO DE ZEPHYR
-     * Estructura diseñada para escalar fácilmente: para agregar un nuevo proyecto,
-     * tecnología, experimento o contacto, basta con añadir un objeto al arreglo correspondiente.
-     */
-    const ZEPHYR_CONFIG = {
-      identity: {
-        name: "Zephyr",
-        role: "Desarrollador independiente",
-        motto: "IN SEARCH OF A NEARER FUTURE",
-        email: "zephyr.tech.gob@gmail.com"
-      },
+    <div class="expand-backdrop" hidden></div>
+    <article class="expand" hidden role="dialog" aria-modal="true" aria-labelledby="expand-title">
+      <div class="expand__inner"></div>
+    </article>
+  </section>
 
-      /* ----------------------------------------------------------------------
-         PROYECTOS (Fieles a las especificaciones y estados reales)
-         ---------------------------------------------------------------------- */
-      projects: [
-        {
-          id: "oxygenmedia",
-          title: "OxygeNMedia",
-          domain: "oxygenmedia.online",
-          url: "https://oxygenmedia.online",
-          category: "ecosistema",
-          categoryLabel: "Ecosistema Digital",
-          statusType: "active",
-          statusLabel: "Activo",
-          description:
-            "Ecosistema digital que reúne contenido, herramientas, servicios e integraciones tecnológicas en una plataforma unificada.",
-          highlights: [
-            "Integración de datos musicales mediante Spotify API y Last.fm.",
-            "Almacenamiento de recursos y entrega en la nube con Firebase, Firestore y Cloudflare R2.",
-            "Notificaciones push con OneSignal y capacidades impulsadas por Gemini API."
-          ],
-          stack: [
-            "HTML5",
-            "JavaScript",
-            "CSS",
-            "Firebase / Firestore",
-            "Cloudflare",
-            "Cloudflare R2",
-            "OneSignal",
-            "Spotify API",
-            "Last.fm",
-            "Gemini API"
-          ],
-          blueprintType: "ecosystem"
-        },
-        {
-          id: "curris-site",
-          title: "CURRIS.SITE",
-          domain: "curris.site",
-          url: "https://curris.site",
-          category: "web",
-          categoryLabel: "Desarrollo & Hosting Web",
-          statusType: "active",
-          statusLabel: "Activo",
-          description:
-            "Proyecto de desarrollo web orientado a ofrecer páginas web accesibles, diseño de sitios personalizados y servicios de alojamiento web.",
-          highlights: [
-            "Diseño y desarrollo de sitios web personalizados.",
-            "Estructura de planes básicos y avanzados adaptados a cada proyecto.",
-            "Alojamiento web e integración de herramientas y servicios."
-          ],
-          stack: ["HTML5", "CSS3", "JavaScript", "Cloudflare"],
-          blueprintType: "web"
-        },
-        {
-          id: "muzicbit",
-          title: "MuZicBit",
-          domain: "musicfile.site/MuZicBit/",
-          url: "https://musicfile.site/MuZicBit/",
-          category: "movil",
-          categoryLabel: "Aplicación Android",
-          statusType: "dev",
-          statusLabel: "En desarrollo / Activo",
-          description:
-            "Aplicación Android de reproducción musical desarrollada en Kotlin, diseñada con una arquitectura orientada a ofrecer una experiencia de audio flexible y moderna.",
-          highlights: [
-            "Reproducción dedicada de bibliotecas de música local.",
-            "Compatibilidad con formatos de audio de alta calidad.",
-            "Interfaz moderna construida con arquitectura modular en Kotlin."
-          ],
-          roadmapNote: {
-            label: "Hoja de ruta — Planeado / En exploración",
-            text: "Posible integración de fuentes musicales externas y desarrollo de un futuro asistente de inteligencia artificial (aún no disponibles en la versión actual)."
-          },
-          stack: ["Kotlin", "Android", "Audio Hi-Res"],
-          blueprintType: "mobile"
-        },
-        {
-          id: "musicfile",
-          title: "MusicFile",
-          domain: "musicfile.site",
-          url: "https://musicfile.site",
-          category: "ecosistema",
-          categoryLabel: "Plataforma Musical",
-          statusType: "active",
-          statusLabel: "Activo / Editable",
-          description:
-            "Proyecto web relacionado con música digital y conectado directamente con el ecosistema de la aplicación MuZicBit.",
-          highlights: [
-            "Punto de presencia web vinculado al entorno de MuZicBit.",
-            "Base estructural preparada para documentación y recursos de música digital."
-          ],
-          editableNote: {
-            label: "Ficha modular editable",
-            text: "Espacio reservado en la configuración de Zephyr para ampliar detalles funcionales específicos conforme evolucione la plataforma."
-          },
-          stack: ["Web", "Ecosistema MuZicBit"],
-          blueprintType: "audio"
-        },
-        {
-          id: "unr",
-          title: "UNR — United for Non-discriminatory Rights",
-          domain: "unr.curris.site",
-          url: "https://unr.curris.site",
-          category: "web",
-          categoryLabel: "Proyecto Informativo",
-          statusType: "active",
-          statusLabel: "Activo",
-          description:
-            "United for Non-discriminatory Rights. Proyecto informativo dedicado a la difusión sobre derechos humanos, igualdad y no discriminación.",
-          highlights: [
-            "Presentación clara y accesible de contenido informativo y de concientización.",
-            "Enfoque en igualdad, respeto y difusión de derechos fundamentales."
-          ],
-          stack: ["HTML5", "CSS3", "JavaScript"],
-          blueprintType: "editorial"
-        },
-        {
-          id: "oxygengums",
-          title: "OxygeNGums",
-          domain: "oxygengums.shop",
-          url: "https://oxygengums.shop",
-          category: "ecosistema",
-          categoryLabel: "Proyecto Independiente",
-          statusType: "independent",
-          statusLabel: "Proyecto independiente",
-          description:
-            "Iniciativa independiente dentro del ecosistema de Zephyr con presencia web propia.",
-          highlights: [
-            "Desarrollado y gestionado como proyecto independiente dentro del entorno digital de Zephyr."
-          ],
-          editableNote: {
-            label: "Descripción verificada",
-            text: "Ficha mantenida sin información especulativa; preparada para actualizarse directamente desde ZEPHYR_CONFIG."
-          },
-          stack: ["Web", "Cloudflare"],
-          blueprintType: "node"
-        }
-      ],
+  <!-- ============ TECH · CU06 Proximity ============ -->
+  <section class="section stack" id="stack" aria-labelledby="stack-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="kicker mono"><span>03</span> Tecnologías y herramientas</p>
+          <h2 class="h2" id="stack-title">Lo que uso para <span class="grad-text">construir</span>.</h2>
+        </div>
+        <p class="section-head__note">Tecnologías presentes en mis repositorios y proyectos públicos. Sin niveles ni porcentajes: solo lo que realmente forma parte de mi trabajo.</p>
+      </div>
+      <div class="tech" data-fx="CU·06"></div>
+    </div>
+  </section>
 
-      /* ----------------------------------------------------------------------
-         TECNOLOGÍAS (Sin porcentajes ni métricas inventadas)
-         ---------------------------------------------------------------------- */
-      technologies: [
-        {
-          name: "HTML5",
-          domain: "Frontend",
-          role: "Estructuración semántica, accesibilidad y estándares web modernos.",
-          icon: "html5"
-        },
-        {
-          name: "CSS3",
-          domain: "Interfaz",
-          role: "Sistemas de diseño responsive, variables de tema y arquitectura visual.",
-          icon: "css3"
-        },
-        {
-          name: "JavaScript",
-          domain: "Lógica Web",
-          role: "Interactividad del cliente, consumo de APIs y aplicaciones web dinámicas.",
-          icon: "javascript"
-        },
-        {
-          name: "Kotlin",
-          domain: "Móvil",
-          role: "Desarrollo nativo en Android, aplicado en la arquitectura de MuZicBit.",
-          icon: "kotlin"
-        },
-        {
-          name: "Firebase",
-          domain: "Backend / Datos",
-          role: "Persistencia en Firestore, autenticación e infraestructura en tiempo real.",
-          icon: "firebase"
-        },
-        {
-          name: "Cloudflare",
-          domain: "Infraestructura",
-          role: "DNS, seguridad perimetral, distribución global y almacenamiento en R2.",
-          icon: "cloudflare"
-        },
-        {
-          name: "GitHub",
-          domain: "Control de Versiones",
-          role: "Gestión de repositorios, historial de código y flujo de desarrollo.",
-          icon: "github"
-        },
-        {
-          name: "APIs REST",
-          domain: "Integración",
-          role: "Conexión entre servicios externos como Spotify API, Last.fm y OneSignal.",
-          icon: "api"
-        },
-        {
-          name: "Inteligencia Artificial",
-          domain: "Experimentación",
-          role: "Exploración de asistentes contextuales y automatización funcional.",
-          icon: "ai"
-        },
-        {
-          name: "Gemini API",
-          domain: "Modelos IA",
-          role: "Integración de capacidades generativas y procesamiento inteligente.",
-          icon: "gemini"
-        }
-      ],
+  <!-- ============ EXPERIMENTS · CU06 Proximity + CD11 featured light ============ -->
+  <section class="section lab" id="experimentos" aria-labelledby="lab-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="kicker mono"><span>04</span> Experimentos y desarrollo</p>
+          <h2 class="h2" id="lab-title">Código abierto y <span class="grad-text">pruebas de interacción</span>.</h2>
+        </div>
+        <p class="section-head__note">Repositorios públicos en GitHub y Zephyr Blows, la colección de efectos con la que está construido este sitio.</p>
+      </div>
+      <div class="lab__grid">
+        <article class="feature lightcard" data-fx="CD·11">
+          <div class="feature__light" aria-hidden="true"></div>
+          <p class="kicker mono"><span>ZB</span> Zephyr Blows</p>
+          <h3 class="h3">Este portafolio está hecho con mis propios efectos.</h3>
+          <p>Los 13 efectos de interacción salen de Zephyr Blows, mi colección de efectos web, sin librerías externas. Toca uno para ir a donde vive.</p>
+          <ul class="fxmap"></ul>
+        </article>
+        <div class="repos-wrap">
+          <ul class="repos" data-fx="CU·06"></ul>
+          <a class="btn btn--ghost ripple press repos__all" href="https://github.com/ZephyrXVex4z" target="_blank" rel="noopener noreferrer"><svg class="i"><use href="#i-gh"/></svg>Ver todo en GitHub <svg class="i"><use href="#i-ext"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
 
-      /* ----------------------------------------------------------------------
-         LABORATORIO (Ideas en curso y exploración técnica)
-         ---------------------------------------------------------------------- */
-      laboratory: [
-        {
-          id: "EXP-01",
-          stage: "En exploración",
-          title: "Asistentes Contextuales con Gemini API",
-          description:
-            "Pruebas de integración de modelos de lenguaje para asistir en la navegación de contenido, organización de información y consultas dentro de aplicaciones web y móviles.",
-          scope: "Ámbito: OxygeNMedia / Futura integración en MuZicBit"
-        },
-        {
-          id: "EXP-02",
-          stage: "Hoja de ruta",
-          title: "Arquitectura de Audio Hi-Res y Fuentes en MuZicBit",
-          description:
-            "Investigación sobre optimización en la decodificación de formatos de audio de alta calidad en Android y diseño modular para conectar futuras fuentes musicales.",
-          scope: "Ámbito: Kotlin / Android / Ecosistema MusicFile"
-        },
-        {
-          id: "EXP-03",
-          stage: "Prototipado",
-          title: "Infraestructura Ligera en el Borde (Edge)",
-          description:
-            "Combinación de sitios estáticos de alto rendimiento con almacenamiento de objetos en Cloudflare R2 y bases de datos reactivas en Firestore sin sobrecarga de servidores.",
-          scope: "Ámbito: Cloudflare / Firebase / CURRIS.SITE"
-        }
-      ],
+  <!-- ============ CONTACT · TC01 Ripple + TC02 Press + CD11 Light + CU06 Proximity ============ -->
+  <section class="section contact" id="contacto" aria-labelledby="contact-title">
+    <div class="wrap">
+      <p class="kicker mono"><span>05</span> Contacto</p>
+      <h2 class="contact__title" id="contact-title">Hablemos del <span class="grad-text">futuro cercano</span>.</h2>
+      <div class="contact__grid">
+        <article class="mailcard lightcard" data-fx="CD·11">
+          <div class="feature__light" aria-hidden="true"></div>
+          <span class="mailcard__icon lit-c" aria-hidden="true"><svg class="i"><use href="#i-mail"/></svg></span>
+          <p class="mono mailcard__label">Correo</p>
+          <a class="mailcard__addr" href="mailto:zephyr.tech.gob@gmail.com">zephyr.tech.gob@gmail.com</a>
+          <div class="mailcard__actions">
+            <a class="btn btn--primary ripple press" href="mailto:zephyr.tech.gob@gmail.com">Escribir correo <svg class="i"><use href="#i-arrow"/></svg></a>
+            <button class="btn btn--ghost ripple press copy-btn" type="button" data-copy="zephyr.tech.gob@gmail.com"><svg class="i"><use href="#i-copy"/></svg><span>Copiar</span></button>
+          </div>
+          <p class="copy-status mono" role="status"></p>
+        </article>
+        <ul class="socials" data-fx="CU·06">
+          <li><a class="social ripple press" href="https://github.com/ZephyrXVex4z" target="_blank" rel="noopener noreferrer"><svg class="i"><use href="#i-gh"/></svg><span><strong>GitHub</strong><small class="mono">@ZephyrXVex4z</small></span><svg class="i social__go"><use href="#i-ext"/></svg></a></li>
+          <li><a class="social ripple press" href="https://www.instagram.com/zephyr_onm?knvt=MThvM2Y2dXoycXl5cA==" target="_blank" rel="noopener noreferrer"><svg class="i"><use href="#i-ig"/></svg><span><strong>Instagram</strong><small class="mono">@zephyr_onm</small></span><svg class="i social__go"><use href="#i-ext"/></svg></a></li>
+          <li><a class="social ripple press" href="https://www.tiktok.com/@oxygenmedia_" target="_blank" rel="noopener noreferrer"><svg class="i"><use href="#i-tt"/></svg><span><strong>TikTok</strong><small class="mono">@oxygenmedia_</small></span><svg class="i social__go"><use href="#i-ext"/></svg></a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
 
-      /* ----------------------------------------------------------------------
-         CONTACTO Y REDES SOCIALES (Extensible)
-         ---------------------------------------------------------------------- */
-      contacts: [
-        {
-          platform: "GitHub",
-          handle: "@ZephyrXVex4z",
-          url: "https://github.com/ZephyrXVex4z",
-          icon: "github"
-        },
-        {
-          platform: "Instagram",
-          handle: "@zephyr_onm",
-          url: "https://www.instagram.com/zephyr_onm?knvt=MThvM2Y2dXoycXl5cA==",
-          icon: "instagram"
-        },
-        {
-          platform: "TikTok",
-          handle: "@oxygenmedia_",
-          url: "https://www.tiktok.com/@oxygenmedia_",
-          icon: "tiktok"
-        }
-      ]
-    };
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <div>
+      <a class="wordmark ripple press" href="#inicio"><span class="wordmark__z" aria-hidden="true">Z</span><span>ZEPHYR</span></a>
+      <p class="footer__slogan mono">IN SEARCH OF A NEARER FUTURE</p>
+    </div>
+    <nav class="footer__nav" aria-label="Pie de página">
+      <a class="ripple press" href="#proyectos">Proyectos</a>
+      <a class="ripple press" href="#stack">Tecnologías</a>
+      <a class="ripple press" href="#experimentos">Experimentos</a>
+      <a class="ripple press" href="#contacto">Contacto</a>
+    </nav>
+    <p class="footer__copy mono">© <span class="year">2026</span> Zephyr · Hecho a mano con HTML, CSS y JavaScript</p>
+  </div>
+</footer>
+<script data-pplx-inline-edit>
+(function () {
+  if (window === window.top) return;
 
-    /* ========================================================================
-       BIBLIOTECA DE ICONOS SVG VECTORIALES LIMPIOS (CERO EMOJIS)
-       ======================================================================== */
-    const ICONS = {
-      sun: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>`,
-      moon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`,
-      external: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>`,
-      check: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`,
-      html5: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="4 3 20 3 18.5 19 12 21 5.5 19 4 3"/><polyline points="16 8 8 8 8.5 12 15.5 12 15 16 12 17 9 16 8.8 14.5"/></svg>`,
-      css3: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="4 3 20 3 18.5 19 12 21 5.5 19 4 3"/><polyline points="8 8 16 8 15.5 12 9 12"/><polyline points="15.5 12 15 16 12 17 9 16 8.8 14.5"/></svg>`,
-      javascript: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M10 10v6a2 2 0 0 1-2 2H7"/><path d="M17 11.5c0-1-.8-1.5-2-1.5s-2 .6-2 1.5c0 2.2 4 1.3 4 3.5 0 1-.8 1.5-2 1.5s-2-.6-2-1.5"/></svg>`,
-      kotlin: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="4 4 20 4 12 12 20 20 4 20 4 4"/><line x1="4" y1="12" x2="12" y2="4"/></svg>`,
-      firebase: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17L8 4l4 7 4-5 3 11-7 4-7-4z"/></svg>`,
-      cloudflare: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H7a4 4 0 0 1-.6-7.95A5.5 5.5 0 0 1 17 9.5a4.5 4.5 0 0 1 .5 9.5z"/></svg>`,
-      github: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>`,
-      api: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/><line x1="14" y1="4" x2="10" y2="20"/></svg>`,
-      ai: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>`,
-      gemini: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C12 8.2 15.8 12 22 12C15.8 12 12 15.8 12 22C12 15.8 8.2 12 2 12C8.2 12 12 8.2 12 2Z"/></svg>`,
-      instagram: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>`,
-      tiktok: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>`
-    };
+  const allowedParentOrigins = ["https://www.perplexity.ai","https://perplexity.ai","https://testing.perplexity.ai","https://staging.perplexity.ai","https://*.preview.i.perplexity.ai","http://perplexity.localhost","http://localhost:1420","http://127.0.0.1:1420","http://localhost:3000","http://127.0.0.1:3000","http://localhost:5173","http://127.0.0.1:5173"];
+  const MAX_FONT_BYTES = 500 * 1024;
+  const MAX_TOTAL_FONT_BYTES = 2 * 1024 * 1024;
+  const DEFAULT_LINE_HEIGHT = 16;
+  let scrollForwarding = false;
+  let scrollRaf = 0;
+  let trustedTopOrigin = null;
 
-    /* Esquemas técnicos SVG minimalistas por tipo de proyecto */
-    function getProjectBlueprintSVG(type) {
-      const blueprints = {
-        ecosystem: `
-          <svg width="240" height="58" viewBox="0 0 240 58" fill="none" aria-hidden="true">
-            <circle cx="120" cy="29" r="14" stroke="#2563EB" stroke-width="1.5"/>
-            <circle cx="120" cy="29" r="4" fill="#2563EB"/>
-            <line x1="40" y1="29" x2="106" y2="29" stroke="currentColor" stroke-opacity="0.3" stroke-dasharray="3 3"/>
-            <line x1="134" y1="29" x2="200" y2="29" stroke="currentColor" stroke-opacity="0.3" stroke-dasharray="3 3"/>
-            <rect x="16" y="19" width="24" height="20" rx="4" stroke="currentColor" stroke-opacity="0.5"/>
-            <rect x="200" y="19" width="24" height="20" rx="4" stroke="currentColor" stroke-opacity="0.5"/>
-          </svg>`,
-        web: `
-          <svg width="240" height="58" viewBox="0 0 240 58" fill="none" aria-hidden="true">
-            <rect x="44" y="8" width="152" height="42" rx="5" stroke="currentColor" stroke-opacity="0.45"/>
-            <line x1="44" y1="18" x2="196" y2="18" stroke="currentColor" stroke-opacity="0.3"/>
-            <circle cx="52" cy="13" r="1.5" fill="#2563EB"/>
-            <circle cx="58" cy="13" r="1.5" fill="currentColor" fill-opacity="0.4"/>
-            <rect x="54" y="24" width="54" height="18" rx="3" stroke="#2563EB" stroke-width="1.3"/>
-            <line x1="118" y1="27" x2="182" y2="27" stroke="currentColor" stroke-opacity="0.4" stroke-width="1.5"/>
-            <line x1="118" y1="34" x2="166" y2="34" stroke="currentColor" stroke-opacity="0.25" stroke-width="1.5"/>
-          </svg>`,
-        mobile: `
-          <svg width="240" height="58" viewBox="0 0 240 58" fill="none" aria-hidden="true">
-            <rect x="102" y="5" width="36" height="48" rx="6" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.4"/>
-            <path d="M111 33v-6M115 36V22M119 34v-9M123 37V20M127 33v-7" stroke="#2563EB" stroke-width="1.6" stroke-linecap="round"/>
-            <line x1="56" y1="29" x2="94" y2="29" stroke="currentColor" stroke-opacity="0.25" stroke-dasharray="2 4"/>
-            <line x1="146" y1="29" x2="184" y2="29" stroke="currentColor" stroke-opacity="0.25" stroke-dasharray="2 4"/>
-          </svg>`,
-        audio: `
-          <svg width="240" height="58" viewBox="0 0 240 58" fill="none" aria-hidden="true">
-            <path d="M36 29h24l8-14 10 28 10-22 8 16 10-8h98" stroke="#2563EB" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle cx="152" cy="29" r="3.5" fill="#2563EB"/>
-          </svg>`,
-        editorial: `
-          <svg width="240" height="58" viewBox="0 0 240 58" fill="none" aria-hidden="true">
-            <line x1="52" y1="15" x2="188" y2="15" stroke="#2563EB" stroke-width="1.6"/>
-            <line x1="52" y1="25" x2="188" y2="25" stroke="currentColor" stroke-opacity="0.35"/>
-            <line x1="52" y1="34" x2="164" y2="34" stroke="currentColor" stroke-opacity="0.35"/>
-            <line x1="52" y1="43" x2="140" y2="43" stroke="currentColor" stroke-opacity="0.25"/>
-          </svg>`,
-        node: `
-          <svg width="240" height="58" viewBox="0 0 240 58" fill="none" aria-hidden="true">
-            <polygon points="120,9 140,20 140,38 120,49 100,38 100,20" stroke="#2563EB" stroke-width="1.5"/>
-            <circle cx="120" cy="29" r="3" fill="currentColor"/>
-          </svg>`
-      };
-      return blueprints[type] || blueprints.node;
+  // Allow entries like "https://*.preview.i.perplexity.ai" — the wildcard
+  // matches a single DNS label (no dots), so "https://*.foo" cannot stretch
+  // across multiple labels.
+  function matchesAllowedOrigin(origin) {
+    if (!origin) return false;
+    for (const entry of allowedParentOrigins) {
+      if (!entry.includes("*")) {
+        if (entry === origin) return true;
+        continue;
+      }
+      const pattern = new RegExp(
+        "^" +
+          entry.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, "[^.]+") +
+          "$",
+      );
+      if (pattern.test(origin)) return true;
     }
+    return false;
+  }
 
-    /* ========================================================================
-       CONTROLADORES DE INTERFAZ Y RENDERIZADO
-       ======================================================================== */
-    document.addEventListener("DOMContentLoaded", () => {
-      initTheme();
-      initNavigation();
-      initInteractiveGlobe();
-      renderProjects("all");
-      initProjectFilters();
-      renderTechnologies();
-      renderLaboratory();
-      renderContacts();
-      initCopyEmail();
-      initScrollReveal();
+  // Trust decision: when the sender is same-origin-visible (event.origin is a
+  // real origin like https://www.perplexity.ai) we trust event.origin directly.
+  // When event.origin is "null" (opaque broker srcdoc), we fall back to the
+  // broker's stamped `parentOrigin` to identify the top window. The fallback
+  // is claim-only — we rely on the browser's native `targetOrigin` enforcement
+  // on the response path (see postToTrustedTop) to ensure replies can't be
+  // delivered to anyone but the actual top window of that claimed origin.
+  function getTrustedParentOrigin(event) {
+    const forwardedParentOrigin =
+      typeof event.data.parentOrigin === "string" ? event.data.parentOrigin : null;
+    const parentOrigin = event.origin === "null" ? forwardedParentOrigin : event.origin;
+    return matchesAllowedOrigin(parentOrigin) ? parentOrigin : null;
+  }
 
-      const yearEl = document.getElementById("current-year");
-      if (yearEl) yearEl.textContent = new Date().getFullYear();
+  // All responses go to window.top with targetOrigin = the allowlisted origin.
+  // An attacker that iframes us inside their own null-origin broker can claim
+  // any parentOrigin they like, but the browser will drop the reply whenever
+  // the real top's origin doesn't match — so the screenshot never leaves.
+  function postToTrustedTop(message) {
+    if (!trustedTopOrigin) return;
+    try {
+      window.top.postMessage(message, trustedTopOrigin);
+    } catch (_error) {}
+  }
+
+  const PICK_CAPABILITIES = ["pick"];
+  const PICK_CHAIN_LENGTH = 4;
+  const PICK_MAX_TEXT_CHARS = 120;
+  const PICK_MAX_HTML_CHARS = 300;
+
+  function truncate(value, maxChars) {
+    return value.length > maxChars ? value.slice(0, maxChars - 1) + "…" : value;
+  }
+
+  function isPickableElement(element) {
+    return (
+      element instanceof Element &&
+      element !== document.documentElement &&
+      element !== document.body
+    );
+  }
+
+  function resolvePickTarget(x, y) {
+    if (!Number.isFinite(x) || !Number.isFinite(y)) return null;
+    const element = document.elementFromPoint(x, y);
+    return isPickableElement(element) ? element.closest("svg") || element : null;
+  }
+
+  function pickLabel(element) {
+    if (element.id) return element.localName + "#" + element.id;
+    return [element.localName].concat(Array.from(element.classList).slice(0, 2)).join(".");
+  }
+
+  // Only attributes that help find the element in source. data-* values and URL
+  // query strings or fragments can carry tokens.
+  const PICK_ATTRIBUTES = new Set([
+    "id",
+    "class",
+    "name",
+    "type",
+    "role",
+    "alt",
+    "aria-label",
+    "href",
+    "src",
+  ]);
+
+  function pickAttributeValue(attribute) {
+    return attribute.name === "href" || attribute.name === "src"
+      ? attribute.value.split(/[?#]/)[0]
+      : attribute.value;
+  }
+
+  function describePickElement(element) {
+    const chain = [];
+    for (
+      let current = element;
+      isPickableElement(current) && chain.length < PICK_CHAIN_LENGTH;
+      current = current.parentElement
+    ) {
+      chain.unshift(current);
+    }
+    const attributes = Array.from(element.attributes)
+      .filter((attribute) => PICK_ATTRIBUTES.has(attribute.name))
+      .map((attribute) => ` ${attribute.name}="${pickAttributeValue(attribute).replace(/"/g, "&quot;")}"`)
+      .join("");
+    const text = (element.innerText || element.textContent || "").replace(/\s+/g, " ").trim();
+    return {
+      chain: chain.map(pickLabel),
+      html: truncate(`<${element.localName}${attributes}>`, PICK_MAX_HTML_CHARS),
+      text: text ? truncate(text, PICK_MAX_TEXT_CHARS) : undefined,
+    };
+  }
+
+  // Hover asks once per frame, and innerText on a large section forces layout,
+  // so only the rect is re-read while the pointer stays on the same element.
+  // Clicks ask for fresh details since the page may have changed the element.
+  let lastPick = null;
+
+  function describePickTarget(element, fresh) {
+    if (fresh || lastPick?.element !== element) {
+      lastPick = { element, details: describePickElement(element) };
+    }
+    const rect = element.getBoundingClientRect();
+    return {
+      rect: { x: rect.left, y: rect.top, width: rect.width, height: rect.height },
+      ...lastPick.details,
+    };
+  }
+
+  function inlineAll(original, clone) {
+    if (original.nodeType !== 1 || clone.nodeType !== 1) return;
+
+    try {
+      const computedStyle = getComputedStyle(original);
+      // cssText on a computed style is the serialized declaration in modern
+      // Chromium/Safari — a single read beats enumerating ~400 longhand
+      // properties. Firefox returns "" here, so we fall back on empty.
+      const serialized = computedStyle.cssText;
+      if (serialized) {
+        clone.style.cssText = serialized;
+      } else {
+        const parts = new Array(computedStyle.length);
+        for (let index = 0; index < computedStyle.length; index += 1) {
+          const property = computedStyle[index];
+          parts[index] = `${property}:${computedStyle.getPropertyValue(property)};`;
+        }
+        clone.style.cssText = parts.join("");
+      }
+    } catch (_error) {}
+
+    const originalChildren = original.children;
+    const clonedChildren = clone.children;
+    for (
+      let index = 0;
+      index < originalChildren.length && index < clonedChildren.length;
+      index += 1
+    ) {
+      inlineAll(originalChildren[index], clonedChildren[index]);
+    }
+  }
+
+  function extractFontUrl(srcValue) {
+    const matches = [
+      ...srcValue.matchAll(
+        /url\(["']?([^"')]+)["']?\)(?:\s*format\(["']?([^"')]+)["']?\))?/gi,
+      ),
+    ];
+    if (matches.length === 0) return null;
+    const woff2 = matches.find((m) => m[2] && m[2].toLowerCase().includes("woff2"));
+    if (woff2) return woff2[1];
+    const woff = matches.find((m) => m[2] && m[2].toLowerCase().includes("woff"));
+    if (woff) return woff[1];
+    return matches[0][1];
+  }
+
+  // Cache resolved font URL -> data URI across captures. Fonts on a page
+  // essentially never change, and a batch run emits multiple captures back to
+  // back — without this we'd refetch + re-base64 every time.
+  const fontDataUriCache = new Map();
+  const SRC_DECLARATION_RE = /src\s*:\s*[^;}]+/i;
+
+  async function fetchAsDataUri(url) {
+    if (fontDataUriCache.has(url)) return fontDataUriCache.get(url);
+    let dataUri = null;
+    try {
+      const response = await fetch(url, { mode: "cors", credentials: "omit" });
+      if (response.ok) {
+        const blob = await response.blob();
+        if (blob.size <= MAX_FONT_BYTES) {
+          dataUri = await new Promise((resolve) => {
+            const reader = new FileReader();
+            reader.onloadend = () =>
+              resolve(typeof reader.result === "string" ? reader.result : null);
+            reader.onerror = () => resolve(null);
+            reader.readAsDataURL(blob);
+          });
+        }
+      }
+    } catch (_error) {
+      dataUri = null;
+    }
+    fontDataUriCache.set(url, dataUri);
+    return dataUri;
+  }
+
+  function collectFontFaceRuleTexts() {
+    const rules = [];
+    for (const sheet of document.styleSheets) {
+      let cssRules;
+      try {
+        cssRules = sheet.cssRules;
+      } catch (_error) {
+        continue;
+      }
+      if (!cssRules) continue;
+      for (const rule of cssRules) {
+        const cssText = rule.cssText || "";
+        if (cssText.startsWith("@font-face")) rules.push(cssText);
+      }
+    }
+    return rules;
+  }
+
+  async function buildInlinedFontCss() {
+    const ruleTexts = collectFontFaceRuleTexts();
+    if (ruleTexts.length === 0) return null;
+
+    const resolved = ruleTexts.map((cssText) => {
+      if (!SRC_DECLARATION_RE.test(cssText)) return null;
+      const srcMatch = cssText.match(/src\s*:\s*([^;}]+)[;}]/i);
+      if (!srcMatch) return null;
+      const url = extractFontUrl(srcMatch[1]);
+      if (!url) return null;
+      try {
+        return { cssText, url: new URL(url, document.baseURI).href };
+      } catch (_error) {
+        return null;
+      }
     });
 
-    /* 1. Gestión de Tema Oscuro/Claro con persistencia */
-    function initTheme() {
-      const root = document.documentElement;
-      const toggleBtn = document.getElementById("theme-toggle");
-      const savedTheme = localStorage.getItem("zephyr-theme");
-      const initialTheme = savedTheme === "light" ? "light" : "dark";
+    const dataUris = await Promise.all(
+      resolved.map((entry) => (entry ? fetchAsDataUri(entry.url) : Promise.resolve(null))),
+    );
 
-      applyTheme(initialTheme);
+    const inlined = [];
+    let totalBytes = 0;
+    for (let index = 0; index < resolved.length; index += 1) {
+      const entry = resolved[index];
+      const dataUri = dataUris[index];
+      if (!entry || !dataUri) continue;
+      const approxBytes = dataUri.length * 0.75;
+      if (totalBytes + approxBytes > MAX_TOTAL_FONT_BYTES) break;
+      totalBytes += approxBytes;
+      inlined.push(entry.cssText.replace(SRC_DECLARATION_RE, `src: url("${dataUri}")`));
+    }
+    return inlined.length > 0 ? inlined.join("\n") : null;
+  }
 
-      toggleBtn.addEventListener("click", () => {
-        const current = root.getAttribute("data-theme");
-        const next = current === "dark" ? "light" : "dark";
-        applyTheme(next);
-        localStorage.setItem("zephyr-theme", next);
-      });
+  function stripExternal(clone) {
+    const images = clone.querySelectorAll("img");
+    for (let index = 0; index < images.length; index += 1) {
+      const src = images[index].getAttribute("src");
+      if (src && !src.startsWith("data:")) images[index].removeAttribute("src");
+    }
 
-      function applyTheme(theme) {
-        root.setAttribute("data-theme", theme);
-        toggleBtn.innerHTML = theme === "dark" ? ICONS.sun : ICONS.moon;
-        toggleBtn.setAttribute(
-          "aria-label",
-          theme === "dark" ? "Activar modo claro" : "Activar modo oscuro"
+    const elements = clone.querySelectorAll("*");
+    for (let index = 0; index < elements.length; index += 1) {
+      const style = elements[index].style.cssText;
+      if (style && style.includes("url(")) {
+        elements[index].style.cssText = style.replace(
+          /url\(["']?(?!data:)[^)"']*["']?\)/gi,
+          "none",
         );
       }
     }
+  }
 
-    /* 2. Navegación Móvil y ScrollSpy */
-    function initNavigation() {
-      const menuBtn = document.getElementById("mobile-menu-toggle");
-      const drawer = document.getElementById("mobile-drawer");
-      const navLinks = document.querySelectorAll("[data-nav]");
-      const sections = document.querySelectorAll("main section[id]");
+  function emitScroll() {
+    scrollRaf = 0;
+    if (!scrollForwarding) return;
+    postToTrustedTop({
+      type: "INLINE_EDIT_SCROLL",
+      scrollX: window.scrollX,
+      scrollY: window.scrollY,
+      capabilities: PICK_CAPABILITIES,
+    });
+  }
 
-      menuBtn.addEventListener("click", () => {
-        const isOpen = drawer.classList.toggle("open");
-        menuBtn.setAttribute("aria-expanded", String(isOpen));
-      });
+  window.addEventListener(
+    "scroll",
+    function () {
+      if (!scrollForwarding || scrollRaf) return;
+      scrollRaf = requestAnimationFrame(emitScroll);
+    },
+    { passive: true, capture: true },
+  );
 
-      navLinks.forEach((link) => {
-        link.addEventListener("click", () => {
-          drawer.classList.remove("open");
-          menuBtn.setAttribute("aria-expanded", "false");
-        });
-      });
+  async function handleCaptureRequest(event) {
+    const requestId = event.data.requestId;
+    const scrollX = window.scrollX;
+    const scrollY = window.scrollY;
+    const width = window.innerWidth;
+    const height = window.innerHeight;
 
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              const id = entry.target.getAttribute("id");
-              navLinks.forEach((link) => {
-                link.classList.toggle(
-                  "active",
-                  link.getAttribute("href") === `#${id}`
-                );
-              });
-            }
-          });
-        },
-        { rootMargin: "-35% 0px -55% 0px" }
-      );
-
-      sections.forEach((sec) => observer.observe(sec));
-    }
-
-    /* 3. Interacción sutil del Globo de Zephyr */
-    function initInteractiveGlobe() {
-      const globe = document.getElementById("zephyr-globe-interactive");
-      const m1 = document.getElementById("meridian-1");
-      const m2 = document.getElementById("meridian-2");
-      const coords = document.getElementById("globe-coords");
-
-      if (!globe || !m1 || !m2) return;
-
-      globe.addEventListener("pointermove", (e) => {
-        const rect = globe.getBoundingClientRect();
-        const relX = (e.clientX - rect.left) / rect.width - 0.5;
-        const relY = (e.clientY - rect.top) / rect.height - 0.5;
-
-        const rx1 = Math.max(12, Math.min(58, 34 + relX * 36));
-        const rx2 = Math.max(44, Math.min(80, 64 - relX * 24));
-
-        m1.setAttribute("rx", rx1.toFixed(1));
-        m2.setAttribute("rx", rx2.toFixed(1));
-
-        if (coords) {
-          const lat = (-relY * 90).toFixed(1);
-          const lon = (relX * 180).toFixed(1);
-          coords.textContent = `${lat}°N ${lon}°E`;
-        }
-      });
-
-      globe.addEventListener("pointerleave", () => {
-        m1.setAttribute("rx", "34");
-        m2.setAttribute("rx", "64");
-        if (coords) coords.textContent = "00.0°N 00.0°E";
+    function postResult(dataUrl) {
+      postToTrustedTop({
+        type: "INLINE_EDIT_SCREENSHOT_RESULT",
+        requestId,
+        dataUrl,
+        scrollX,
+        scrollY,
       });
     }
 
-    /* 4. Renderizado Dinámico de Proyectos */
-    function renderProjects(filterCategory) {
-      const grid = document.getElementById("projects-grid");
-      const countEl = document.getElementById("projects-count");
-      if (!grid) return;
-
-      const filtered =
-        filterCategory === "all"
-          ? ZEPHYR_CONFIG.projects
-          : ZEPHYR_CONFIG.projects.filter((p) => p.category === filterCategory);
-
-      if (countEl) {
-        countEl.textContent = `Mostrando ${filtered.length} ${
-          filtered.length === 1 ? "proyecto" : "proyectos"
-        }`;
+    try {
+      // Wait for any pending web fonts to resolve so both inline metrics and
+      // the @font-face inlining below see the same loaded faces.
+      if (document.fonts && document.fonts.ready) {
+        try {
+          await document.fonts.ready;
+        } catch (_error) {}
       }
 
-      grid.innerHTML = filtered
-        .map((project) => {
-          const highlightsHTML = project.highlights
-            .map(
-              (item) => `
-              <li>
-                ${ICONS.check}
-                <span>${item}</span>
-              </li>`
-            )
-            .join("");
+      const clone = document.documentElement.cloneNode(true);
+      inlineAll(document.documentElement, clone);
 
-          const noteHTML = project.roadmapNote
-            ? `<div class="project-note-box">
-                <span class="project-note-label">${project.roadmapNote.label}</span>
-                <p>${project.roadmapNote.text}</p>
-              </div>`
-            : project.editableNote
-            ? `<div class="project-note-box">
-                <span class="project-note-label editable-tag">${project.editableNote.label}</span>
-                <p>${project.editableNote.text}</p>
-              </div>`
-            : "";
+      const removedNodes = clone.querySelectorAll("script,link[rel=\"stylesheet\"],style");
+      for (let index = 0; index < removedNodes.length; index += 1) {
+        removedNodes[index].remove();
+      }
 
-          const tagsHTML = project.stack
-            .map((tech) => `<span class="tech-chip">${tech}</span>`)
-            .join("");
+      stripExternal(clone);
 
-          return `
-            <article class="project-card">
-              <div class="project-blueprint">
-                <div class="blueprint-top">
-                  <span class="blueprint-domain">${project.domain}</span>
-                  <span class="status-badge" data-status="${project.statusType}">
-                    ${project.statusLabel}
-                  </span>
-                </div>
-                <div class="blueprint-graphic">
-                  ${getProjectBlueprintSVG(project.blueprintType)}
-                </div>
-              </div>
+      // Re-embed web fonts as data-URI @font-face rules so the SVG rasterizer
+      // can resolve them — external font URLs aren't fetched during
+      // foreignObject rendering, which would otherwise force a fallback face
+      // and change text metrics.
+      const inlinedFontCss = await buildInlinedFontCss();
+      if (inlinedFontCss) {
+        const styleEl = document.createElement("style");
+        styleEl.textContent = inlinedFontCss;
+        const head = clone.querySelector("head");
+        if (head) head.appendChild(styleEl);
+        else clone.insertBefore(styleEl, clone.firstChild);
+      }
 
-              <div class="project-body">
-                <div class="project-title-row">
-                  <h3 class="project-title">${project.title}</h3>
-                  <span class="project-category">${project.categoryLabel}</span>
-                </div>
-
-                <p class="project-desc">${project.description}</p>
-
-                <ul class="project-highlights">
-                  ${highlightsHTML}
-                </ul>
-
-                ${noteHTML}
-
-                <div class="project-tags" aria-label="Tecnologías utilizadas">
-                  ${tagsHTML}
-                </div>
-              </div>
-
-              <div class="project-footer">
-                <a
-                  href="${project.url}"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="project-link"
-                  aria-label="Visitar ${project.title} en una nueva pestaña"
-                >
-                  <span>Visitar proyecto</span>
-                  ${ICONS.external}
-                </a>
-                <span class="blueprint-domain">${project.domain}</span>
-              </div>
-            </article>
-          `;
-        })
-        .join("");
+      const html = new XMLSerializer().serializeToString(clone);
+      const svg =
+        `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">` +
+        '<foreignObject width="100%" height="100%">' +
+        `<div xmlns="http://www.w3.org/1999/xhtml" style="width:${width}px;height:${height}px;overflow:hidden">` +
+        `<div style="position:relative;left:-${scrollX}px;top:-${scrollY}px">` +
+        html +
+        "</div></div></foreignObject></svg>";
+      const svgUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+      const image = new Image();
+      image.onload = function () {
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        canvas.getContext("2d").drawImage(image, 0, 0);
+        postResult(canvas.toDataURL("image/png"));
+      };
+      image.onerror = function () {
+        postResult(null);
+      };
+      image.src = svgUrl;
+    } catch (_error) {
+      postResult(null);
     }
+  }
 
-    function initProjectFilters() {
-      const buttons = document.querySelectorAll(".filter-btn");
-      buttons.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          buttons.forEach((b) => {
-            b.classList.remove("active");
-            b.setAttribute("aria-selected", "false");
-          });
-          btn.classList.add("active");
-          btn.setAttribute("aria-selected", "true");
-          renderProjects(btn.dataset.filter);
-        });
+  window.addEventListener("message", function (event) {
+    if (!event.data) return;
+    // Only accept messages from the direct parent frame. Blocks sibling /
+    // unrelated-window postMessage senders that could otherwise reach us.
+    if (event.source !== window.parent) return;
+
+    const trustedParentOrigin = getTrustedParentOrigin(event);
+    if (!trustedParentOrigin) return;
+    trustedTopOrigin = trustedParentOrigin;
+
+    if (event.data.type === "INLINE_EDIT_PICK") {
+      const element = resolvePickTarget(event.data.x, event.data.y);
+      postToTrustedTop({
+        type: "INLINE_EDIT_PICK_RESULT",
+        seq: event.data.seq,
+        target: element ? describePickTarget(element, event.data.fresh === true) : null,
       });
+      return;
     }
 
-    /* 5. Renderizado de Tecnologías */
-    function renderTechnologies() {
-      const grid = document.getElementById("tech-grid");
-      if (!grid) return;
-
-      grid.innerHTML = ZEPHYR_CONFIG.technologies
-        .map(
-          (tech) => `
-          <article class="tech-card">
-            <div class="tech-card-top">
-              <div class="tech-icon-box" aria-hidden="true">
-                ${ICONS[tech.icon] || ICONS.api}
-              </div>
-              <span class="tech-domain-tag">${tech.domain}</span>
-            </div>
-            <div>
-              <h3 class="tech-name">${tech.name}</h3>
-              <p class="tech-role">${tech.role}</p>
-            </div>
-          </article>
-        `
-        )
-        .join("");
+    if (event.data.type === "INLINE_EDIT_SCROLL_START") {
+      scrollForwarding = true;
+      emitScroll();
+      return;
     }
 
-    /* 6. Renderizado de Laboratorio */
-    function renderLaboratory() {
-      const grid = document.getElementById("lab-grid");
-      if (!grid) return;
-
-      grid.innerHTML = ZEPHYR_CONFIG.laboratory
-        .map(
-          (item) => `
-          <article class="lab-card">
-            <div class="lab-header">
-              <span class="lab-id">${item.id}</span>
-              <span class="lab-stage">${item.stage}</span>
-            </div>
-            <h3 class="lab-title">${item.title}</h3>
-            <p class="lab-desc">${item.description}</p>
-            <div class="lab-scope">${item.scope}</div>
-          </article>
-        `
-        )
-        .join("");
+    if (event.data.type === "INLINE_EDIT_SCROLL_STOP") {
+      scrollForwarding = false;
+      if (scrollRaf) cancelAnimationFrame(scrollRaf);
+      scrollRaf = 0;
+      return;
     }
 
-    /* 7. Renderizado de Redes Sociales y Copiado de Correo */
-    function renderContacts() {
-      const list = document.getElementById("social-list");
-      if (!list) return;
-
-      list.innerHTML = ZEPHYR_CONFIG.contacts
-        .map(
-          (contact) => `
-          <a
-            href="${contact.url}"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="social-card"
-            aria-label="Abrir perfil de ${contact.platform} de Zephyr"
-          >
-            <div class="social-info">
-              <div class="social-icon" aria-hidden="true">
-                ${ICONS[contact.icon] || ICONS.external}
-              </div>
-              <div>
-                <div class="social-platform">${contact.platform}</div>
-                <div class="social-handle">${contact.handle}</div>
-              </div>
-            </div>
-            <span aria-hidden="true">${ICONS.external}</span>
-          </a>
-        `
-        )
-        .join("");
+    if (event.data.type === "INLINE_EDIT_SCROLL_BY") {
+      const { deltaX, deltaY, deltaMode } = event.data;
+      if (!scrollForwarding || !Number.isFinite(deltaX) || !Number.isFinite(deltaY)) return;
+      if (deltaMode !== 0 && deltaMode !== 1 && deltaMode !== 2) return;
+      const lineHeight =
+        parseFloat(getComputedStyle(document.documentElement).lineHeight) || DEFAULT_LINE_HEIGHT;
+      const scaleX = deltaMode === 1 ? lineHeight : deltaMode === 2 ? window.innerWidth : 1;
+      const scaleY = deltaMode === 1 ? lineHeight : deltaMode === 2 ? window.innerHeight : 1;
+      // The selection overlay receives the wheel event instead of this iframe.
+      // Instant scrolling preserves trackpad deltas even on smooth-scroll sites.
+      window.scrollBy({ left: deltaX * scaleX, top: deltaY * scaleY, behavior: "instant" });
+      emitScroll();
+      return;
     }
 
-    function initCopyEmail() {
-      const copyBtn = document.getElementById("copy-email-btn");
-      const feedback = document.getElementById("copy-feedback");
-      const email = ZEPHYR_CONFIG.identity.email;
+    if (event.data.type !== "INLINE_EDIT_CAPTURE_REQUEST") return;
 
-      if (!copyBtn || !feedback) return;
+    handleCaptureRequest(event);
+  });
+})();
 
-      copyBtn.addEventListener("click", () => {
-        const tempInput = document.createElement("textarea");
-        tempInput.value = email;
-        tempInput.setAttribute("readonly", "");
-        tempInput.style.position = "absolute";
-        tempInput.style.left = "-9999px";
-        document.body.appendChild(tempInput);
-        tempInput.select();
 
-        let copied = false;
-        try {
-          copied = document.execCommand("copy");
-        } catch (err) {
-          copied = false;
-        }
-        document.body.removeChild(tempInput);
-
-        if (copied) {
-          feedback.textContent = "Correo copiado al portapapeles: " + email;
-          setTimeout(() => {
-            feedback.textContent = "";
-          }, 4000);
-        } else {
-          feedback.textContent = "Selecciona y copia manualmente: " + email;
-        }
-      });
-    }
-
-    /* 8. Aparición suave al hacer scroll */
-    function initScrollReveal() {
-      const reveals = document.querySelectorAll(".reveal");
-      const observer = new IntersectionObserver(
-        (entries, obs) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("visible");
-              obs.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.1 }
-      );
-
-      reveals.forEach((el) => observer.observe(el));
-    }
-  </script>
-</body>
+</script></body>
 </html>

@@ -1,0 +1,61 @@
+/* ZEPHYR 2.0 — design tokens */
+:root {
+  color-scheme: dark;
+  /* surfaces: deep night-sky ink */
+  --bg: #06080d;
+  --bg-2: #0a0e15;
+  --bg-3: #10151f;
+  --surface: rgba(255, 255, 255, 0.028);
+  --surface-2: rgba(255, 255, 255, 0.05);
+  --surface-3: rgba(255, 255, 255, 0.08);
+  --border: rgba(214, 228, 255, 0.08);
+  --border-strong: rgba(214, 228, 255, 0.16);
+  /* text */
+  --text: #eef2f8;
+  --muted: #98a2b5;
+  --faint: #636d80;
+  /* accents: zephyr = west wind → cold air, first light */
+  --ice: #a5ecff;
+  --ice-rgb: 165, 236, 255;
+  --lilac: #b9a7ff;
+  --lilac-rgb: 185, 167, 255;
+  --dawn: #ffc8a2;
+  --on-ice: #04121a;
+  --ice-soft: rgba(165, 236, 255, 0.12);
+  --ice-line: rgba(165, 236, 255, 0.34);
+  --grad: linear-gradient(100deg, var(--ice) 0%, var(--lilac) 55%, var(--dawn) 100%);
+
+  /* type */
+  --font-display: 'Cabinet Grotesk', 'General Sans', system-ui, sans-serif;
+  --font-body: 'General Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --text-xs: clamp(0.72rem, 0.7rem + 0.1vw, 0.78rem);
+  --text-sm: clamp(0.85rem, 0.82rem + 0.15vw, 0.94rem);
+  --text-base: clamp(1rem, 0.96rem + 0.2vw, 1.08rem);
+  --text-lg: clamp(1.12rem, 1.04rem + 0.4vw, 1.32rem);
+  --text-xl: clamp(1.4rem, 1.2rem + 0.9vw, 1.9rem);
+  --text-2xl: clamp(2.1rem, 1.5rem + 2.8vw, 3.9rem);
+  --text-hero: clamp(4.2rem, 1.6rem + 12vw, 13.5rem);
+
+  /* space */
+  --sp-1: 0.25rem; --sp-2: 0.5rem; --sp-3: 0.75rem; --sp-4: 1rem; --sp-5: 1.5rem; --sp-6: 2rem; --sp-7: 3rem; --sp-8: 4.5rem; --sp-9: 7rem;
+  --gutter: clamp(1.1rem, 0.6rem + 2.6vw, 3rem);
+  --maxw: 1320px;
+
+  /* shape */
+  --r-sm: 10px; --r-md: 16px; --r-lg: 22px; --r-xl: 30px;
+
+  /* depth */
+  --shadow-1: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 10px 30px -12px rgba(0, 0, 0, 0.6);
+  --shadow-2: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 30px 60px -20px rgba(0, 0, 0, 0.75), 0 12px 24px -12px rgba(0, 0, 0, 0.5);
+  --glow: 0 0 0 1px var(--ice-line), 0 0 36px -6px rgba(var(--ice-rgb), 0.45);
+
+  /* motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
+  --t-fast: 160ms; --t-med: 320ms; --t-slow: 640ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --t-fast: 1ms; --t-med: 1ms; --t-slow: 1ms; }
+}
