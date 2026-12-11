@@ -34,7 +34,7 @@ js/
   sections/*.js            Montaje de cada sección
   data/projects.js         Proyectos  ← editar aquí
   data/tech.js             Tecnologías ← editar aquí
-  data/repos.js            Repositorios públicos de GitHub
+  data/repos.js            Repositorios de GitHub (los privados se muestran con candado, sin enlace)
 assets/projects/*.webp     Capturas reales de cada sitio (960×600)
 assets/fonts/              Fuentes woff2
 ```

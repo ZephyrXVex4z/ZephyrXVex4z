@@ -1,7 +1,13 @@
-// Public repositories at github.com/ZephyrXVex4z (listed Dec 2026). Language = GitHub's main language.
+// Repositories shown in the portfolio (github.com/ZephyrXVex4z, checked Dec 2026).
+// lang = GitHub's main language. Private repos are not linked: they render with a lock.
 export const GH = 'https://github.com/ZephyrXVex4z';
 export const REPOS = [
-  ['OxygeNMedia', 'JavaScript'], ['OxygeNMedia-Cloudfare', 'JavaScript'], ['Musicfile-site', 'HTML'], ['MuZicBit', '—'],
-  ['OxygeNGums', 'JavaScript'], ['Curis-Web', 'HTML'], ['BackgroundRemover', 'JavaScript'], ['InstagramFollowersSaver', 'JavaScript'],
-  ['ConsoleTestExploits', 'JavaScript'], ['Zephyr-Roblox-Helper', 'HTML'], ['News-Information', 'HTML'], ['Pok-mon-GO-Shop', 'HTML'],
-].map(([name, lang]) => ({ name, lang, url: `${GH}/${name}` }));
+  { name: 'OxygeNMedia-Cloudfare', lang: 'JavaScript' },
+  { name: 'Curis-Web', lang: 'HTML' },
+  { name: 'Musicfile-site', lang: 'HTML' },
+  { name: 'Zephyr-Blows', lang: 'JavaScript' },
+  { name: 'ZephyrXVex4z', lang: 'JavaScript' },
+  { name: 'OxygeNGums', lang: 'JavaScript' },
+  { name: 'MuZicBit', lang: 'Kotlin', private: true, soon: true },
+  { name: 'UNR-Movement', lang: 'HTML', private: true },
+].map((r) => ({ ...r, url: r.private ? null : `${GH}/${r.name}` }));

@@ -39,7 +39,11 @@ function renderTech() {
 }
 function renderLab() {
   $('.fxmap').innerHTML = FX.map(([c, n, w, href]) => `<li><a class="fx-item ripple press" href="${href}"><span class="mono fx-code">${c}</span><span class="fx-name">${n}</span><span class="fx-where">${w}</span></a></li>`).join('');
-  $('.repos').innerHTML = REPOS.map((r) => `<li><a class="prox repo ripple press" href="${r.url}" target="_blank" rel="noopener noreferrer"><svg class="i"><use href="#i-gh"/></svg><span class="repo__name">${h(r.name)}</span><span class="repo__lang mono">${h(r.lang)}</span></a></li>`).join('');
+  // Lock drawn inline (not <use>) so the shackle can animate on its own.
+  const LOCK = '<svg class="i repo__lock" viewBox="0 0 24 24" aria-hidden="true"><path class="repo__shackle" d="M8 11V8a4 4 0 0 1 8 0v3"/><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M12 15.2v2.2"/></svg>';
+  $('.repos').innerHTML = REPOS.map((r) => r.private
+    ? `<li><div class="prox repo repo--private${r.soon ? ' repo--soon' : ''} press" tabindex="0" aria-label="${h(r.name)}, repositorio privado${r.soon ? ', público pronto' : ''}">${LOCK}<span class="repo__body"><span class="repo__name">${h(r.name)}</span><span class="repo__lang mono">${h(r.lang)}</span></span>${r.soon ? '<span class="repo__badge repo__badge--soon mono" aria-hidden="true">Público pronto<i>.</i><i>.</i><i>.</i></span>' : '<span class="repo__badge mono" aria-hidden="true">Privado</span>'}</div></li>`
+    : `<li><a class="prox repo ripple press" href="${r.url}" title="${h(r.name)}" target="_blank" rel="noopener noreferrer"><svg class="i"><use href="#i-gh"/></svg><span class="repo__name">${h(r.name)}</span><span class="repo__lang mono">${h(r.lang)}</span></a></li>`).join('');
   proximity($('.repos'), $$('.repo'), { radius: 200 });
   proximity($('.socials'), $$('.social'), { radius: 260, ghost: false });
 }
